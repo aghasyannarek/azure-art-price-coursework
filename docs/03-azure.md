@@ -1,0 +1,68 @@
+# Azure միջավայրի ստեղծում
+
+Հրամանները կատարել նախագծի արմատից՝ սովորական տեղային terminal-ում, որտեղ հասանելի է ինտերնետը։ Տվյալ session-ից Azure-ի ցանցային հարցումները չեն կատարվել։ Subscription-ի, region-ի հասանելիության և quota-ի իրական վիճակը դեռ չի ստուգվել։
+
+## Մուտք և բյուջե
+
+```bash
+az login
+az account list --query '[].{name:name,isDefault:isDefault,state:state}' -o table
+az extension add --name ml --upgrade
+```
+
+Եթե կան մի քանի subscription, `az account set --subscription 'SUBSCRIPTION_NAME'` հրամանով ընտրել կրեդիտ ունեցողը։ Subscription ID/token պետք չէ տեղադրել GitHub-ում։
+
+Azure Portal → Cost Management + Billing բաժնում ստուգել կրեդիտի մնացորդը և ավարտի ամսաթիվը։ Cost Management → Budgets բաժնում ստեղծել, օրինակ, $25 ամսական ծախսի alert՝ 50%, 80%, 100% շեմերով։ Alert-ը միայն ծանուցում է, ոչ hard cap։ Բոլոր իրական սակագները ստուգել ընտրված region-ի համար [Azure pricing](https://azure.microsoft.com/en-us/pricing/details/machine-learning/) էջում։
+
+## Region և quota
+
+Ստորև `westeurope`-ը մեկնարկային օրինակ է, ոչ տվյալ subscription-ում հաստատված հասանելիություն։ Ընտրել մեկ region ամբողջ նախագծի համար։ Azure Machine Learning Studio-ի quota էջում ստուգել **dedicated AML CPU quota**-ն և `Standard_DS2_v2` չափի հասանելիությունը։ Երկու նման 2-vCPU հանգույցի համար անհրաժեշտ է առնվազն 4 dedicated AML CPU core։ Ընդհանուր VM quota-ն կարող է տարբերվել AML quota-ից։
+
+```bash
+az ml compute list-sizes --location westeurope -o table
+```
+
+Եթե quota-ն բավարար չէ, խնդրել ավելացում կամ ընտրել region/չափ, որտեղ թույլատրված են առնվազն երկու միատեսակ CPU հանգույց։ Բոլոր համեմատվող փորձերն անել նույն VM տեսակի վրա։ Եթե երկու հանգույցը չի թույլատրվում, դա տեխնիկական արգելք է, որը պետք է լուծել․ երկու տեղային գործընթացը չի փոխարինում պահանջվող բազմահանգույց Azure փորձին։
+
+## Workspace և cluster
+
+Այս հրամանները ստեղծում են վճարովի ծառայությունների ռեսուրսներ։ Նախ ստուգել budget-ը, region-ը և quota-ն։
+
+```bash
+az group create --name rg-art-coursework --location westeurope
+az ml workspace create --name ml-art-coursework --resource-group rg-art-coursework --location westeurope
+az configure --defaults group=rg-art-coursework workspace=ml-art-coursework
+az ml compute create --file azure/compute.yaml
+az ml environment create --file azure/environment.yaml
+```
+
+`azure/compute.yaml`-ում min=0, max=2, idle timeout=120 վայրկյան։ Դրանք նվազեցնում են ծախսը, սակայն չեն սահմանում ողջ subscription-ի hard cap։ Workspace-ի storage-ը, registry-ը և monitoring-ը կարող են վճար ունենալ նաև compute=0 ժամանակ։ Անհրաժեշտ չէ ստեղծել մշտապես միացված compute instance կամ online endpoint այս աշխատանքի համար։
+
+Environment-ը հղվում է կոնկրետ գրադարանների տարբերակներին և Python 3.11.14-ին։ Բազային container-ի `latest` tag-ը փոփոխական է․ առաջին հաջող կառուցումից հետո պահպանել resolved image URI/digest-ը Azure job/environment JSON-ի հետ։ Վերջնական փորձերի համար ցանկալի է `azure/environment.yaml`-ում ամրագրել այդ digest-ը և գրանցել նոր environment version՝ թարմացնելով երեք job ֆայլերի հղումները։ `pip-freeze.txt`-ը պահպանվում է յուրաքանչյուր փորձի արդյունքներում։
+
+## Տվյալների գրանցում
+
+Միայն իրական dataset-ի և արժույթի ստուգումից հետո՝
+
+```bash
+az ml data create --file azure/data.yaml
+az ml compute show --name art-cpu -o json
+```
+
+Նոր տվյալների դեպքում փոխել data asset version-ը և job-երի հղումները։ Պահպանել `manifest.json`-ը հաշվետվության ապացույցների հետ։
+
+## Ավարտից հետո
+
+Machine Learning Studio → Compute → Compute clusters էջում ստուգել, որ idle cluster-ը նվազել է զրոյի։ Ակտիվ job-ը չեղարկելու համար՝
+
+```bash
+az ml job cancel --name JOB_NAME
+```
+
+Բոլոր մոդելները, logs-ը և արդյունքները ներբեռնելուց հետո առանձին նախագծի resource group-ը կարելի է հեռացնել․ **հետևյալ հրամանը ջնջում է դրա բոլոր ռեսուրսները**։ Նախ ստուգել անունը և backup-ը։
+
+```bash
+az group delete --name rg-art-coursework
+```
+
+Պաշտոնական հիմք՝ [ծախսերի կառավարում](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-optimize-cost?view=azureml-api-2), [cluster YAML](https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-compute-aml?view=azureml-api-2)։

@@ -1,0 +1,42 @@
+"""Submit one bounded job; track job IDs without recording subscription secrets."""
+import argparse
+import json
+import re
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("mode", choices=["baseline", "ddp", "sweep"])
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--resource-group", default="rg-art-coursework")
+    p.add_argument("--workspace", default="ml-art-coursework")
+    p.add_argument("--wait", action="store_true")
+    a = p.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+    if subprocess.check_output(["git", "status", "--porcelain", "--", "src", "tools", "azure", "requirements.txt", ".amlignore"], cwd=root, text=True).strip():
+        raise SystemExit("Commit source and Azure configuration before submitting reproducible jobs")
+    data = root / "data/prepared/artworks-v1/manifest.json"
+    if not data.exists():
+        raise SystemExit("Prepare and register real data first; see docs/02-data.md")
+    manifest = json.loads(data.read_text())
+    if manifest["dataset_kind"] != "real" or not re.fullmatch(r"[A-Z]{3}", manifest["currency"]):
+        raise SystemExit("Cloud submission requires real data with verified currency")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
+    name = f"art-{a.mode}-{a.seed}-{stamp}"
+    cmd = ["az", "ml", "job", "create", "--file", f"azure/jobs/{a.mode}.yaml", "--name", name,
+           "--resource-group", a.resource_group, "--workspace-name", a.workspace,
+           "--set", f"trial.environment_variables.COURSEWORK_GIT_COMMIT={commit}" if a.mode == "sweep"
+           else f"environment_variables.COURSEWORK_GIT_COMMIT={commit}"]
+    if a.mode != "sweep":
+        cmd += [f"inputs.seed={a.seed}"]
+    subprocess.run(cmd, cwd=root, check=True)
+    record = {"job_name": name, "mode": a.mode, "seed": a.seed if a.mode != "sweep" else 42,
+              "git_commit": commit, "submitted_utc": stamp}
+    with (root / "reports/job-index.jsonl").open("a") as f:
+        f.write(json.dumps(record) + "\n")
+    if a.wait:
+        subprocess.run(["az", "ml", "job", "stream", "--name", name, "-g", a.resource_group,
+                        "-w", a.workspace], check=True)

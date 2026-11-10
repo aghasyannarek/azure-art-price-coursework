@@ -1,0 +1,32 @@
+# Նախագծի վիճակը
+
+Ստուգման ամսաթիվ՝ 2026-11-10։
+
+## Պատրաստված է
+
+- Սկզբնական DOCX-ի տեքստը փոխարկված է Markdown-ի՝ պահպանված վեց արտաքին հղումներով։
+- Ստեղծված են տվյալների download/normalization/preparation գործիքները և versioned manifest-ը։
+- Իրականացված են CPU PyTorch regressor, DDP training, checkpoint և inference կոդերը։
+- Պատրաստված են Azure cluster/environment/data և baseline/DDP/sweep YAML-երը։
+- Ավելացված են տեղային setup, GitHub Actions և Markdown ուղեցույցներ։
+- Գրված են ներածության, տեսական ու նախագծային գլուխների սկզբնական տարբերակները և փորձերի արձանագրությունը։
+
+## Տեղային ստուգումներ
+
+- 11 unit test անցել է՝ grouped split, unseen categories, global batch equivalence, manifest, invalid price, comparison guard-եր և Azure configuration invariants։
+- 1 իրական PyTorch single/two-process training test բաց է թողնվել, քանի որ PyTorch տեղադրված չէ։
+- Python ֆայլերի syntax compilation-ը, YAML parse-ը, baseline/DDP invariants-ը և shell syntax-ը ստուգված են։
+- Տեղադրված Azure ML SDK-ով baseline/DDP job-երի տեղային validation-ը հաջող է։ Sweep, compute և environment ֆայլերը հաջող բեռնվել են SDK schema loader-ով։ Սա cloud հասանելիության ստուգում չէ։
+
+## Դեռ անհրաժեշտ է
+
+- Տեղադրել Python 3.11/PyTorch կախվածությունները և իրականում կատարել training smoke test-ը։
+- Ներբեռնել իրական workbook-ը, ստուգել իրական schema-ն, parser-ը, արժույթը և կրկնվող նույնականությունները։
+- Հաստատել Azure quota-ն, region-ը, իրական կրեդիտի մնացորդը և սակագինը։
+- Ստեղծել cloud ռեսուրսները, կատարել առնվազն երեք զույգ scaling փորձ և առանձին sweep։
+- Լրացնել իրական արդյունքները, cost հաշվետվությունը և եզրակացությունները։
+- Հաստատել GitHub login-ը, ստեղծել remote պահոցը և push անել։
+
+## Session-ի սահմանափակումները
+
+`az account show`-ը տեղային cache-ից ցույց է տվել enabled subscription, իսկ `ml` extension-ը տեղադրված է։ Live Azure հարցումը ձախողվել է DNS/network սահմանափակման պատճառով։ `gh auth status`-ը նույնպես ձախողվել է․ սովորական terminal-ից պետք է ստուգել մուտքը։ Azure ռեսուրսներ և remote GitHub պահոց այս session-ից չեն ստեղծվել։ Ոչ մի գումար չի ծախսվել այս session-ի cloud հրամաններով։
