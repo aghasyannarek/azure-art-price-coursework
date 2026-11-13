@@ -15,11 +15,12 @@
 
 ## Տեղային ստուգումներ
 
-- 15 unit test անցել է՝ grouped split, unseen categories, global batch equivalence, manifest, invalid price, comparison guard-եր, Azure configuration և իրական workbook parser-ի regression cases։
+- 20 unit test անցել է՝ grouped split, unseen categories, global batch equivalence, manifest, invalid price, comparison guard-եր, Azure configuration, workbook parser և provider/quota error handling։ Provider/quota ստուգումների 5 թեստը mocked պատասխաններով են, ոչ live Azure quota-ի հաստատում։
 - Python 3.11/PyTorch կախվածությունները տեղադրված են։ `pip check`-ը հակասություններ չի գտել։
 - Սինթետիկ տվյալներով մեկ-process ուսուցումը, checkpoint-ի վերբեռնումը, test օրինակների քանակը և prediction-ը ստուգված են։ Սրանք ծրագրային ստուգումներ են, ոչ իրական dataset-ի արդյունքներ։
 - Իրական v2 տվյալներով երկու-epoch տեղային ուսուցումը հաջող է։ Միայն validation-ն է գնահատվել․ վերջնական test-ը չի գնահատվել։
 - Prepared checksum-երը, train-only encoder-ի կրկնակի fit-ը, finite tensor-ները և shared artwork/image ID-ների split disjointness-ը ստուգված են։
+- Օգտատիրոջ terminal-ից Azure login-ը հաջող է, subscription-ը Enabled է։ ML quota հարցումը վերադարձրել է `SubscriptionNotFoundError` («not found in Quota service»)։ Provider registration-ը և quota-service onboarding-ը դեռ պետք է ստուգվեն, հասանելի CPU quota-ն անհայտ է։
 - Օգտատիրոջ terminal-ի setup-ը հաղորդվել է `OK` արդյունքով։ Այս session-ում full DDP test-ի կրկնությունը ընդհատվել է, քանի որ sandbox-ը արգելում է socket կապերը։ Այստեղ երկու-process արդյունքը անկախ չի հաստատվել։
 - Python ֆայլերի syntax compilation-ը, YAML parse-ը, baseline/DDP invariants-ը և shell syntax-ը ստուգված են։
 - Տեղադրված Azure ML SDK-ով baseline/DDP job-երի տեղային validation-ը հաջող է։ Sweep, compute և environment ֆայլերը հաջող բեռնվել են SDK schema loader-ով։ Սա cloud հասանելիության ստուգում չէ։

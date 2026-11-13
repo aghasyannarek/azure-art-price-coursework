@@ -1,6 +1,6 @@
 # Azure միջավայրի ստեղծում
 
-Հրամանները կատարել նախագծի արմատից՝ սովորական տեղային terminal-ում, որտեղ հասանելի է ինտերնետը։ Տվյալ session-ից Azure-ի ցանցային հարցումները չեն կատարվել։ Subscription-ի, region-ի հասանելիության և quota-ի իրական վիճակը դեռ չի ստուգվել։
+Հրամանները կատարել նախագծի արմատից՝ սովորական տեղային terminal-ում, որտեղ հասանելի է ինտերնետը։ Օգտատիրոջ terminal-ից login-ը հաջող է, subscription-ը Enabled է։ Quota հարցումը վերադարձրել է `SubscriptionNotFoundError`, ուստի հասանելի CPU quota-ն դեռ չի հաստատվել։
 
 ## Մուտք և բյուջե
 
@@ -11,6 +11,17 @@ az extension add --name ml --upgrade
 ```
 
 Եթե կան մի քանի subscription, `az account set --subscription 'SUBSCRIPTION_NAME'` հրամանով ընտրել կրեդիտ ունեցողը։ Subscription ID/token պետք չէ տեղադրել GitHub-ում։
+
+Նոր subscription-ի համար նախ ստուգել ծառայության գրանցումը։ Եթե Azure ML quota service-ը վերադարձնում է `SubscriptionNotFoundError` կամ «not found in Quota service», դա ինքնին զրոյական quota չի նշանակում։ Սկզբում կատարել՝
+
+```bash
+az provider register --namespace Microsoft.MachineLearningServices --wait
+az provider register --namespace Microsoft.Quota --wait
+```
+
+Սրանք provider registration հրամաններ են․ VM/cluster չեն ստեղծում։ Գրանցման ավարտից հետո կրկնել preflight-ը։ Գործիքը նախ ստուգում է ML provider-ի registration state-ը և միայն Registered դեպքում հարցնում quota-ն։ Եթե գրանցված provider-ների դեպքում նույն quota-service սխալը պահպանվում է, դիմել Azure support՝ ML quota-service onboarding-ի համար՝ նշելով region-ը և երկու-node CPU փորձի համար անհրաժեշտ 4 regional / 4 DSv2-family dedicated vCPU պահանջը։ Քանի դեռ սա չի լուծվել, quota-ի բավարար լինելը չի պնդվում։
+
+Հիմք՝ Microsoft-ի [resource-provider registration ուղեցույց](https://learn.microsoft.com/en-us/azure/azure-resource-manager/troubleshooting/error-register-resource-provider) և [Azure ML quota ուղեցույց](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-quotas?view=azureml-api-2)։ Registration-ը հնարավոր պատճառի ստուգում է, ոչ տվյալ quota-service սխալի հաստատված լուծում։
 
 Մինչև workspace ստեղծելը dedicated AML quota-ն ստուգել read-only REST հարցումով՝
 
