@@ -68,3 +68,6 @@ Sample standard deviation-ը ցույց է տալիս երեք դիտարկմա�
 
 
 Ամբողջական ներկայացման խոսքը և ցուցադրության հերթականությունը՝ [խոսքի տեքստում](07-presentation-script.md)։ Սլայդները՝ [PowerPoint ֆայլում](../presentation/defense-hy.pptx)։
+
+
+Նեյրոնային ցանցի հավասարումները, AdamW-ն, gradient-ները և իրական checkpoint-ի հաշվարկային օրինակը՝ [տեխնիկական ուղեցույցում](08-model-math.md)։
