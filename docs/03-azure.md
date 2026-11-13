@@ -1,6 +1,6 @@
 # Azure միջավայրի ստեղծում
 
-Հրամանները կատարել նախագծի արմատից՝ սովորական տեղային terminal-ում, որտեղ հասանելի է ինտերնետը։ Օգտատիրոջ terminal-ից login-ը հաջող է, subscription-ը Enabled է։ Quota հարցումը վերադարձրել է `SubscriptionNotFoundError`, ուստի հասանելի CPU quota-ն դեռ չի հաստատվել։
+Հրամանները կատարել նախագծի արմատից՝ սովորական տեղային terminal-ում, որտեղ հասանելի է ինտերնետը։ Օգտատիրոջ terminal-ից login-ը հաջող է, subscription-ը Enabled է, ML provider-ը Registered է։ Առաջին quota հարցումը վերադարձրել է `SubscriptionNotFoundError`, իսկ provider registration-ից հետո նախնական matcher-ը quota entries չի ճանաչել։ Սա զրոյական quota-ի ապացույց չէ․ անհրաժեշտ է դիտել փաստացի վերադարձված entries-ը։
 
 ## Մուտք և բյուջե
 
@@ -30,6 +30,14 @@ python tools/azure_preflight.py --region westeurope
 ```
 
 Այս գործիքը workspace չի պահանջում և ռեսուրս չի ստեղծում։ Այն ցույց է տալիս regional և DSv2 family հասանելի core-երը՝ առանց subscription ID-ն տպելու։ Երկու `Standard_DS2_v2` հանգույցի համար երկու սահմաններում էլ պետք է լինի առնվազն 4 ազատ vCPU։ Հիմք՝ [AML Usages API](https://learn.microsoft.com/en-us/rest/api/azureml/usages/list?view=rest-azureml-2025-12-01)։
+
+Եթե ցուցադրվում է դատարկ `quota` կամ չճանաչված entry, կատարել diagnostic տարբերակը՝
+
+```bash
+python tools/azure_preflight.py --region westeurope --diagnose
+```
+
+Այն ցույց է տալիս վերադարձված entry-ների ընդհանուր քանակը, names/types/limits/usage-ը և պահպանում `reports/azure-quota-check.json`-ում՝ առանց resource ID-ների։ Գործիքը հետևում է quota pagination-ին և չի խառնում workspace/low-priority սահմանները subscription dedicated quota-ի հետ։ Անծանոթ label-ի կամ իրական դատարկ պատասխանի դեպքում վիճակը `unresolved` է, ոչ զրո։ Եթե service-ը գրանցումից հետո վերադարձնում է 0 entry, հետագայում կրկնել․ շարունակական դատարկ պատասխանը պետք է լուծել Azure ML quota support-ի միջոցով։
 
 Azure Portal → Cost Management + Billing բաժնում ստուգել կրեդիտի մնացորդը և ավարտի ամսաթիվը։ Cost Management → Budgets բաժնում ստեղծել, օրինակ, $25 ամսական ծախսի alert՝ 50%, 80%, 100% շեմերով։ Alert-ը միայն ծանուցում է, ոչ hard cap։ Բոլոր իրական սակագները ստուգել ընտրված region-ի համար [Azure pricing](https://azure.microsoft.com/en-us/pricing/details/machine-learning/) էջում։
 
