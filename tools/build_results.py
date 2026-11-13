@@ -9,7 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from src.data import json_write
+from src.data import digest, json_write
 from tools.compare import summarize
 
 
@@ -57,6 +57,18 @@ def build(root=Path(".")):
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    data = root / "data/prepared/artworks-v2"
+    if (data / "manifest.json").exists():
+        if digest(data / "manifest.json") != output["dataset_sha256"]:
+            raise ValueError("Reference baseline data differs from scaling data")
+        with np.load(data / "train.npz", allow_pickle=False) as archive:
+            median = float(np.median(archive["y"]))
+        with np.load(data / "test.npz", allow_pickle=False) as archive:
+            error = median - archive["y"]
+        json_write(root / "reports/median-reference.json", {
+            "purpose": "Descriptive train-median reference; not used in search or selection",
+            "train_median_price_eur": median, "test_count": len(error),
+            "test_mae": float(np.mean(np.abs(error))), "test_rmse": float(np.sqrt(np.mean(error**2)))})
     destination = root / "reports/figures"
     destination.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "axes.titlesize": 15,

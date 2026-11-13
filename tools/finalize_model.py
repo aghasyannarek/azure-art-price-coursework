@@ -71,12 +71,20 @@ def evaluate(version):
     with (ROOT / 'reports/job-index.jsonl').open('a') as f:
         f.write(json.dumps({'job_name': name, 'mode': 'final-evaluation', 'git_commit': commit,
                             'submitted_utc': datetime.now(timezone.utc).isoformat()})+'\n')
-    wait_for_job(name)
+    job = wait_for_job(name)
     raw = ROOT / 'downloads/raw' / name; raw.mkdir(parents=True, exist_ok=True)
     subprocess.run(['az','ml','job','download','--name',name,'--all','--download-path',str(raw),
                     '-g','rg-art-coursework','-w','ml-art-coursework'], check=True)
     result = json.loads((raw / 'artifacts/outputs/evaluation.json').read_text())
     if result['job_name'] != name: raise ValueError('Evaluation artifact job mismatch')
+    remote = tracking_client().get_run(name)
+    json_write(ROOT / 'reports/final-evaluation-job.json', {
+        'job_name': name, 'status': job['status'],
+        'created_utc': job.get('creation_context', {}).get('created_at'),
+        'resources': job.get('resources'), 'region': 'northeurope',
+        'environment': 'art-price-cpu:1', 'model': f'art-price-regressor:{version}',
+        'mlflow': {'status': remote.info.status, 'start_time_ms': remote.info.start_time,
+                   'end_time_ms': remote.info.end_time, 'metrics': remote.data.metrics}})
     json_write(ROOT / 'reports/final-evaluation.json', result)
     print(json.dumps(result, indent=2))
 
