@@ -6,7 +6,7 @@
 
 This project implements a small PyTorch metadata regressor, one-node and two-node CPU DDP training, a separate Azure hyperparameter sweep, and MLflow tracking. The coursework text and instructions are Markdown files.
 
-**Status: implementation prepared; real data inspection, PyTorch execution and Azure experiments remain pending. No measured model results or cloud speedup are claimed.** See [current status](docs/STATUS.md).
+**Status: dependencies installed; single-process training, checkpoint reload and prediction verified on synthetic data. Real data inspection and Azure experiments remain pending. No real-data model results or cloud speedup are claimed.** See [current status](docs/STATUS.md).
 
 ## Start here
 

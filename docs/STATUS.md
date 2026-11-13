@@ -1,6 +1,6 @@
 # Նախագծի վիճակը
 
-Ստուգման ամսաթիվ՝ 2026-11-10։
+Ստուգման ամսաթիվ՝ 2026-11-13։
 
 ## Պատրաստված է
 
@@ -14,13 +14,14 @@
 ## Տեղային ստուգումներ
 
 - 11 unit test անցել է՝ grouped split, unseen categories, global batch equivalence, manifest, invalid price, comparison guard-եր և Azure configuration invariants։
-- 1 իրական PyTorch single/two-process training test բաց է թողնվել, քանի որ PyTorch տեղադրված չէ։
+- Python 3.11/PyTorch կախվածությունները տեղադրված են։ `pip check`-ը հակասություններ չի գտել։
+- Սինթետիկ տվյալներով մեկ-process ուսուցումը, checkpoint-ի վերբեռնումը, test օրինակների քանակը և prediction-ը ստուգված են։ Սրանք ծրագրային ստուգումներ են, ոչ իրական dataset-ի արդյունքներ։
+- Օգտատիրոջ terminal-ի setup-ը հաղորդվել է `OK` արդյունքով։ Այս session-ում full DDP test-ի կրկնությունը ընդհատվել է, քանի որ sandbox-ը արգելում է socket կապերը։ Այստեղ երկու-process արդյունքը անկախ չի հաստատվել։
 - Python ֆայլերի syntax compilation-ը, YAML parse-ը, baseline/DDP invariants-ը և shell syntax-ը ստուգված են։
 - Տեղադրված Azure ML SDK-ով baseline/DDP job-երի տեղային validation-ը հաջող է։ Sweep, compute և environment ֆայլերը հաջող բեռնվել են SDK schema loader-ով։ Սա cloud հասանելիության ստուգում չէ։
 
 ## Դեռ անհրաժեշտ է
 
-- Տեղադրել Python 3.11/PyTorch կախվածությունները և իրականում կատարել training smoke test-ը։
 - Ներբեռնել իրական workbook-ը, ստուգել իրական schema-ն, parser-ը, արժույթը և կրկնվող նույնականությունները։
 - Հաստատել Azure quota-ն, region-ը, իրական կրեդիտի մնացորդը և սակագինը։
 - Ստեղծել cloud ռեսուրսները, կատարել առնվազն երեք զույգ scaling փորձ և առանձին sweep։
@@ -29,4 +30,4 @@
 
 ## Session-ի սահմանափակումները
 
-`az account show`-ը տեղային cache-ից ցույց է տվել enabled subscription, իսկ `ml` extension-ը տեղադրված է։ Live Azure հարցումը ձախողվել է DNS/network սահմանափակման պատճառով։ `gh auth status`-ը նույնպես ձախողվել է․ սովորական terminal-ից պետք է ստուգել մուտքը։ Azure ռեսուրսներ և remote GitHub պահոց այս session-ից չեն ստեղծվել։ Ոչ մի գումար չի ծախսվել այս session-ի cloud հրամաններով։
+`az account show`-ը տեղային cache-ից ցույց է տվել enabled subscription, իսկ `ml` extension-ը տեղադրված է։ Live Azure հարցումը ձախողվել է DNS/network սահմանափակման պատճառով։ `gh auth status`-ը նույնպես ձախողվել է․ սովորական terminal-ից պետք է ստուգել մուտքը։ 2026-11-13-ին dataset-ի download-ը այս session-ից նույնպես ձախողվել է DNS/network սահմանափակմամբ։ Azure ռեսուրսներ և remote GitHub պահոց այս session-ից չեն ստեղծվել։ Ոչ մի գումար չի ծախսվել այս session-ի cloud հրամաններով։
