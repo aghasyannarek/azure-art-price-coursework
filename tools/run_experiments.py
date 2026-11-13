@@ -19,7 +19,8 @@ WORKSPACE = "ml-art-coursework"
 
 
 def az(arguments):
-    result = subprocess.run(["az", "ml", *arguments, "-g", GROUP, "-w", WORKSPACE,
+    scope = ["-g", GROUP] + ([] if arguments[0] == "workspace" else ["-w", WORKSPACE])
+    result = subprocess.run(["az", "ml", *arguments, *scope,
                              "-o", "json", "--only-show-errors"], capture_output=True, text=True, check=True)
     return json.loads(result.stdout)
 
