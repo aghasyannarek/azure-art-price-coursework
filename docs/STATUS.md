@@ -15,19 +15,20 @@
 
 ## Տեղային ստուգումներ
 
-- 26 unit test անցել է՝ grouped split, unseen categories, global batch equivalence, manifest, invalid price, comparison guard-եր, Azure configuration, workbook parser և provider/quota error handling։ Provider/quota ստուգումների 11 թեստը mocked պատասխաններով են, ոչ live Azure quota-ի հաստատում։
+- 27 unit test անցել է՝ grouped split, unseen categories, global batch equivalence, manifest, invalid price, comparison guard-եր, Azure configuration, workbook parser և provider/quota error handling։ Provider/quota ստուգումների 12 թեստը mocked պատասխաններով են։ Live quota-ի հիմքը առանձին պահպանված Azure response-ն է։
 - Python 3.11/PyTorch կախվածությունները տեղադրված են։ `pip check`-ը հակասություններ չի գտել։
 - Սինթետիկ տվյալներով մեկ-process ուսուցումը, checkpoint-ի վերբեռնումը, test օրինակների քանակը և prediction-ը ստուգված են։ Սրանք ծրագրային ստուգումներ են, ոչ իրական dataset-ի արդյունքներ։
 - Իրական v2 տվյալներով երկու-epoch տեղային ուսուցումը հաջող է։ Միայն validation-ն է գնահատվել․ վերջնական test-ը չի գնահատվել։
 - Prepared checksum-երը, train-only encoder-ի կրկնակի fit-ը, finite tensor-ները և shared artwork/image ID-ների split disjointness-ը ստուգված են։
-- Օգտատիրոջ terminal-ից Azure login-ը հաջող է, subscription-ը Enabled է։ Provider registration-ից հետո ML provider-ը Registered է, նախորդ `SubscriptionNotFoundError`-ը չի կրկնվել։ Նախնական matcher-ը ցույց է տվել դատարկ filtered quota list․ փաստացի service entries-ը դեռ չեն գրանցվել, ուստի հասանելի CPU quota-ն անհայտ է։ Գործիքը այժմ պահպանում է diagnostic report-ը՝ վերադարձված names/types/limits/usage-ով։
+- Օգտատիրոջ terminal-ից Azure login-ը հաջող է, subscription-ը Enabled է, ML provider-ը Registered է։ Պահպանված 127-entry live պատասխանը հաստատում է `westeurope`-ում 20 regional և 6 DSv2-family ազատ dedicated vCPU՝ պահանջվող 4/4-ի դիմաց։ Matcher-ի DSv2/NDSv2 substring սխալը ուղղված է և regression test ունի։ Ապացույց՝ `reports/azure-quota-assessment.json` և դրա immutable source capture-ը։
+- Պատրաստված են `azure/workspace.yaml` և `tools/setup_azure.sh`՝ workspace/cluster/environment/data գրանցման համար։ Workspace YAML-ը բեռնվել է Azure SDK-ով, shell syntax-ը ստուգված է։ Cloud provisioning-ը դեռ չի կատարվել։
 - Օգտատիրոջ terminal-ի setup-ը հաղորդվել է `OK` արդյունքով։ Այս session-ում full DDP test-ի կրկնությունը ընդհատվել է, քանի որ sandbox-ը արգելում է socket կապերը։ Այստեղ երկու-process արդյունքը անկախ չի հաստատվել։
 - Python ֆայլերի syntax compilation-ը, YAML parse-ը, baseline/DDP invariants-ը և shell syntax-ը ստուգված են։
 - Տեղադրված Azure ML SDK-ով baseline/DDP job-երի տեղային validation-ը հաջող է։ Sweep, compute և environment ֆայլերը հաջող բեռնվել են SDK schema loader-ով։ Սա cloud հասանելիության ստուգում չէ։
 
 ## Դեռ անհրաժեշտ է
 
-- Հաստատել Azure quota-ն, region-ը, իրական կրեդիտի մնացորդը և սակագինը։
+- Ստուգել իրական կրեդիտի մնացորդը, սակագինը և VM-ի փաստացի հասանելիությունը։ Quota-ն հաստատված է `westeurope`-ի capture-ի պահին։
 - Ստեղծել cloud ռեսուրսները, կատարել առնվազն երեք զույգ scaling փորձ և առանձին sweep։
 - Լրացնել իրական արդյունքները, cost հաշվետվությունը և եզրակացությունները։
 - Հաստատել GitHub login-ը, ստեղծել remote պահոցը և push անել։

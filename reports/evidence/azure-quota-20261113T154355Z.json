@@ -1,0 +1,1178 @@
+{
+  "region": "westeurope",
+  "checked_utc": "2026-11-13T15:43:55.391875+00:00",
+  "required_vcpus_for_two_DS2_v2_nodes": 4,
+  "returned_entry_count": 127,
+  "status": "unresolved",
+  "unresolved_categories": [
+    "dsv2_dedicated"
+  ],
+  "quota": [
+    {
+      "category": "regional_dedicated",
+      "name": "Total Cluster Dedicated Regional vCPUs",
+      "used": 0,
+      "limit": 20,
+      "available": 20
+    },
+    {
+      "category": "dsv2_dedicated",
+      "name": "Standard DSv2 Family Cluster Dedicated vCPUs",
+      "used": 0,
+      "limit": 6,
+      "available": 6
+    },
+    {
+      "category": "dsv2_dedicated",
+      "name": "Standard NDSv2 Family Cluster Dedicated vCPUs",
+      "used": 0,
+      "limit": 0,
+      "available": 0
+    }
+  ],
+  "returned_quota_entries": [
+    {
+      "key": "TotalClusters",
+      "name": "Total Clusters",
+      "type": "Microsoft.MachineLearningServices/totalClusters/usages",
+      "used": 0,
+      "limit": 200,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "TotalDedicatedCores",
+      "name": "Total Cluster Dedicated Regional vCPUs",
+      "type": "Microsoft.MachineLearningServices/totalDedicatedCores/usages",
+      "used": 0,
+      "limit": 20,
+      "unit": "Count",
+      "category": "regional_dedicated"
+    },
+    {
+      "key": "standardDFamily",
+      "name": "Standard D Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 6,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDv2Family",
+      "name": "Standard Dv2 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 6,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDv3Family",
+      "name": "Standard Dv3 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 6,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDSv2Family",
+      "name": "Standard DSv2 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 6,
+      "unit": "Count",
+      "category": "dsv2_dedicated"
+    },
+    {
+      "key": "standardDSv3Family",
+      "name": "Standard DSv3 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 6,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardFSv2Family",
+      "name": "Standard FSv2 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 6,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNCFamily",
+      "name": "Standard NC Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 6,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNCSv2Family",
+      "name": "Standard NCSv2 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNCSv3Family",
+      "name": "Standard NCSv3 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDSFamily",
+      "name": "Standard NDS Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDSv2Family",
+      "name": "Standard NDSv2 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": "dsv2_dedicated"
+    },
+    {
+      "key": "standardNVFamily",
+      "name": "Standard NV Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 6,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardMSFamily",
+      "name": "Standard MS Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNVSv3Family",
+      "name": "Standard NVSv3 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardHBrsv2Family",
+      "name": "Standard HBrsv2 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardHCSFamily",
+      "name": "Standard HCS Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "Standard NCASv3_T4 Family",
+      "name": "Standard  NCASv3_T4  Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "Standard NDASv4_A100 Family",
+      "name": "Standard  NDASv4_A100  Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNCADSA100v4Family",
+      "name": "Standard NCADSA100v4 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standard NDAMSv4_A100Family",
+      "name": "Standard  NDAMSv4_A100 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNCPromoFamily",
+      "name": "Standard NCPromo Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEAv4Family",
+      "name": "Standard EAv4 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardHFamily",
+      "name": "Standard H Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardHBSFamily",
+      "name": "Standard HBS Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEv3Family",
+      "name": "Standard Ev3 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDDSv4Family",
+      "name": "Standard DDSv4 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardLSv2Family",
+      "name": "Standard LSv2 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardHBv3Family",
+      "name": "Standard HBv3 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardFXMDVSFamily",
+      "name": "Standard FXMDVS Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardESv3Family",
+      "name": "Standard ESv3 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 20,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDASv4Family",
+      "name": "Standard DASv4 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEADSv5Family",
+      "name": "Standard EADSv5 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDDv4Family",
+      "name": "Standard DDv4 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDAv4Family",
+      "name": "Standard DAv4 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEDSv4Family",
+      "name": "Standard EDSv4 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEDv4Family",
+      "name": "Standard EDv4 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEASv4Family",
+      "name": "Standard EASv4 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardAv2Family",
+      "name": "Standard Av2 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDAMSv4A100noRDMAFamily",
+      "name": "Standard NDAMSv4A100noRDMA Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDADSv5Family",
+      "name": "Standard DADSv5 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEBDSv5Family",
+      "name": "Standard EBDSv5 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDDSv5Family",
+      "name": "Standard DDSv5 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDv5H100Family",
+      "name": "Standard NDv5H100 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEDSv5Family",
+      "name": "Standard EDSv5 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEDv5Family",
+      "name": "Standard EDv5 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDDv5Family",
+      "name": "Standard DDv5 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 4,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardLSv3Family",
+      "name": "Standard LSv3 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardLASv3Family",
+      "name": "Standard LASv3 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDv4A100FlexFamily",
+      "name": "Standard NDv4A100Flex Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNCADSH100v5Family",
+      "name": "Standard NCADSH100v5 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNVADSA10v5Family",
+      "name": "Standard NVADSA10v5 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDv5H100FlexFamily",
+      "name": "Standard NDv5H100Flex Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNDAMSFv4A100Family",
+      "name": "Standard NDAMSFv4A100 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNDISH100V5noRDMAFamily",
+      "name": "Standard NDISH100V5noRDMA Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNDISFlexH100V5noRDMAFamily",
+      "name": "Standard NDISFlexH100V5noRDMA Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardMSv2Family",
+      "name": "Standard MSv2 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNDISH200V5noRDMAFamily",
+      "name": "Standard NDISH200V5noRDMA Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNDISRH200V5Family",
+      "name": "Standard NDISRH200V5 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNDISFlexH200V5noRDMAFamily",
+      "name": "Standard NDISFlexH200V5noRDMA Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNDISRFlexH200V5Family",
+      "name": "Standard NDISRFlexH200V5 Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDMI300Xv5IBFamily",
+      "name": "Standard NDMI300Xv5IB Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDFlexMI300XV5noRDMAFamily",
+      "name": "Standard NDFlexMI300XV5noRDMA Family Cluster Dedicated vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "TotalLowPriorityCores",
+      "name": "Total Cluster Low Priority Regional vCPUs",
+      "type": "Microsoft.MachineLearningServices/totalLowPriorityCores/usages",
+      "used": 0,
+      "limit": 0,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDFamily",
+      "name": "Standard D Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDv2Family",
+      "name": "Standard Dv2 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDv3Family",
+      "name": "Standard Dv3 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDSv2Family",
+      "name": "Standard DSv2 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDSv3Family",
+      "name": "Standard DSv3 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardFSv2Family",
+      "name": "Standard FSv2 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNCFamily",
+      "name": "Standard NC Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNCSv2Family",
+      "name": "Standard NCSv2 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNCSv3Family",
+      "name": "Standard NCSv3 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDSFamily",
+      "name": "Standard NDS Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDSv2Family",
+      "name": "Standard NDSv2 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNVFamily",
+      "name": "Standard NV Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardMSFamily",
+      "name": "Standard MS Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNVSv3Family",
+      "name": "Standard NVSv3 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardHBrsv2Family",
+      "name": "Standard HBrsv2 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardHCSFamily",
+      "name": "Standard HCS Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "Standard NCASv3_T4 Family",
+      "name": "Standard  NCASv3_T4  Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "Standard NDASv4_A100 Family",
+      "name": "Standard  NDASv4_A100  Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNCADSA100v4Family",
+      "name": "Standard NCADSA100v4 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standard NDAMSv4_A100Family",
+      "name": "Standard  NDAMSv4_A100 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNCPromoFamily",
+      "name": "Standard NCPromo Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEAv4Family",
+      "name": "Standard EAv4 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardHFamily",
+      "name": "Standard H Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardHBSFamily",
+      "name": "Standard HBS Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEv3Family",
+      "name": "Standard Ev3 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDDSv4Family",
+      "name": "Standard DDSv4 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardLSv2Family",
+      "name": "Standard LSv2 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardHBv3Family",
+      "name": "Standard HBv3 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardFXMDVSFamily",
+      "name": "Standard FXMDVS Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardESv3Family",
+      "name": "Standard ESv3 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDASv4Family",
+      "name": "Standard DASv4 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEADSv5Family",
+      "name": "Standard EADSv5 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDDv4Family",
+      "name": "Standard DDv4 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDAv4Family",
+      "name": "Standard DAv4 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEDSv4Family",
+      "name": "Standard EDSv4 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEDv4Family",
+      "name": "Standard EDv4 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEASv4Family",
+      "name": "Standard EASv4 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardAv2Family",
+      "name": "Standard Av2 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDAMSv4A100noRDMAFamily",
+      "name": "Standard NDAMSv4A100noRDMA Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDADSv5Family",
+      "name": "Standard DADSv5 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEBDSv5Family",
+      "name": "Standard EBDSv5 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDDSv5Family",
+      "name": "Standard DDSv5 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDv5H100Family",
+      "name": "Standard NDv5H100 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEDSv5Family",
+      "name": "Standard EDSv5 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardEDv5Family",
+      "name": "Standard EDv5 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardDDv5Family",
+      "name": "Standard DDv5 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardLSv3Family",
+      "name": "Standard LSv3 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardLASv3Family",
+      "name": "Standard LASv3 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDv4A100FlexFamily",
+      "name": "Standard NDv4A100Flex Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNCADSH100v5Family",
+      "name": "Standard NCADSH100v5 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNVADSA10v5Family",
+      "name": "Standard NVADSA10v5 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDv5H100FlexFamily",
+      "name": "Standard NDv5H100Flex Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNDAMSFv4A100Family",
+      "name": "Standard NDAMSFv4A100 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNDISH100V5noRDMAFamily",
+      "name": "Standard NDISH100V5noRDMA Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNDISFlexH100V5noRDMAFamily",
+      "name": "Standard NDISFlexH100V5noRDMA Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardMSv2Family",
+      "name": "Standard MSv2 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNDISH200V5noRDMAFamily",
+      "name": "Standard NDISH200V5noRDMA Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNDISRH200V5Family",
+      "name": "Standard NDISRH200V5 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNDISFlexH200V5noRDMAFamily",
+      "name": "Standard NDISFlexH200V5noRDMA Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "StandardNDISRFlexH200V5Family",
+      "name": "Standard NDISRFlexH200V5 Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDMI300Xv5IBFamily",
+      "name": "Standard NDMI300Xv5IB Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    },
+    {
+      "key": "standardNDFlexMI300XV5noRDMAFamily",
+      "name": "Standard NDFlexMI300XV5noRDMA Family Cluster LowPriority vCPUs",
+      "type": "Microsoft.MachineLearningServices/vmFamily/lowPriorityCores/usages",
+      "used": 0,
+      "limit": -1,
+      "unit": "Count",
+      "category": null
+    }
+  ]
+}

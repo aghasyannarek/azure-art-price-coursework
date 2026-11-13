@@ -16,3 +16,4 @@ downloads/
 *.pt
 *.npz
 .DS_Store
+reports/azure-quota-check.json

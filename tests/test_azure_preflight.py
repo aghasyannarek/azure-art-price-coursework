@@ -7,7 +7,7 @@ from io import StringIO
 from unittest.mock import patch
 from pathlib import Path
 
-from tools.azure_preflight import failure_message, preflight
+from tools.azure_preflight import failure_message, preflight, quota_category
 
 
 class AzurePreflightTests(unittest.TestCase):
@@ -110,3 +110,16 @@ class AzurePreflightTests(unittest.TestCase):
         with patch("tools.azure_preflight.azure_json", side_effect=responses), redirect_stdout(StringIO()):
             with self.assertRaisesRegex(SystemExit, "could not both be identified"):
                 preflight("westeurope")
+
+    def test_observed_dsv2_cpu_and_ndsv2_gpu_are_distinct_families(self):
+        regional = {"name": {"value": "TotalDedicatedCores", "localizedValue": "Total Cluster Dedicated Regional vCPUs"},
+                    "type": "Microsoft.MachineLearningServices/totalDedicatedCores/usages", "currentValue": 0, "limit": 20}
+        cpu = {"name": {"value": "standardDSv2Family", "localizedValue": "Standard DSv2 Family Cluster Dedicated vCPUs"},
+               "type": "Microsoft.MachineLearningServices/vmFamily/dedicatedCores/usages", "currentValue": 0, "limit": 6}
+        gpu = {**cpu, "name": {"value": "standardNDSv2Family", "localizedValue": "Standard NDSv2 Family Cluster Dedicated vCPUs"}, "limit": 0}
+        self.assertEqual(quota_category(cpu), "dsv2_dedicated")
+        self.assertIsNone(quota_category(gpu))
+        with patch("tools.azure_preflight.azure_json", side_effect=[self.account(), {"registrationState": "Registered"}, {"value": [regional, cpu, gpu]}]), redirect_stdout(StringIO()) as output:
+            preflight("westeurope")
+        self.assertIn('"status": "sufficient"', output.getvalue())
+        self.assertIn('"available": 6', output.getvalue())

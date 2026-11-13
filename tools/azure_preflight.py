@@ -24,7 +24,9 @@ def quota_category(item):
     names = item.get("name", {})
     if not isinstance(names, dict):
         names = {"value": str(names)}
-    words = re.sub(r"[^a-z0-9]", "", (str(names.get("value", "")) + " " + str(names.get("localizedValue", ""))).lower())
+    compact_names = [re.sub(r"[^a-z0-9]", "", str(names.get(field, "")).lower())
+                     for field in ("value", "localizedValue")]
+    words = " ".join(compact_names)
     if "lowpriority" in words or "spot" in words or "lowpriority" in item_type:
         return None
     if item_type == "microsoft.machinelearningservices/dedicatedcores/usages":
@@ -32,7 +34,11 @@ def quota_category(item):
     if ("dedicated" in words and ("regional" in words or "total" in words)
             and ("vcpu" in words or "cores" in words) and "family" not in words and "gpu" not in words):
         return "regional_dedicated"
-    if "dsv2" in words and ("dedicated" in words or item_type.endswith("/vmfamily/usages")):
+    # Match the whole CPU family name: NDSv2 is a different GPU family.
+    dsv2 = any(re.fullmatch(r"(?:standard)?dsv2(?:family)?(?:cluster)?(?:dedicated)?(?:vcpus|cores)?", name)
+               for name in compact_names)
+    family_type = item_type.endswith(("/vmfamily/usages", "/vmfamily/dedicatedcores/usages"))
+    if dsv2 and ("dedicated" in words or family_type):
         return "dsv2_dedicated"
     return None
 

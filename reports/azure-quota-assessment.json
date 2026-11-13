@@ -1,0 +1,29 @@
+{
+  "region": "westeurope",
+  "source_checked_utc": "2026-11-13T15:43:55.391875+00:00",
+  "assessment_kind": "reclassification of the saved live Azure response; no new Azure request",
+  "source_snapshot": "reports/evidence/azure-quota-20261113T154355Z.json",
+  "source_sha256": "5be6a0a97b954aabae058aec4efbbb50c651cdca23f45845827f93acfe260013",
+  "status": "sufficient",
+  "required_vcpus_for_two_DS2_v2_nodes": 4,
+  "quota": [
+    {
+      "category": "regional_dedicated",
+      "key": "TotalDedicatedCores",
+      "name": "Total Cluster Dedicated Regional vCPUs",
+      "used": 0,
+      "limit": 20,
+      "available": 20
+    },
+    {
+      "category": "dsv2_dedicated",
+      "key": "standardDSv2Family",
+      "name": "Standard DSv2 Family Cluster Dedicated vCPUs",
+      "used": 0,
+      "limit": 6,
+      "available": 6
+    }
+  ],
+  "limitation": "Quota is sufficient at the captured time; VM availability, credit balance/expiry and provisioning success are separate checks.",
+  "correction": "The previous substring matcher also matched NDSv2 GPU quota. Exact family matching excludes it."
+}
