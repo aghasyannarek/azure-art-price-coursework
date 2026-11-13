@@ -11,6 +11,8 @@ This project implements a small PyTorch metadata regressor, one-node and two-nod
 - **[Read the complete Armenian coursework](COURSEWORK.md)**
 - [Measured results, charts and limitations](reports/experiment-results.md)
 - [Defense and explanation guide](docs/06-defense.md)
+- [Simple Armenian presentation](presentation/defense-hy.pptx)
+- [Full speaking script and Azure demo steps](docs/07-presentation-script.md)
 - [Selected checkpoint and provenance](models/best/selection.json)
 
 The search winner scored **MAE €101.08 / RMSE €251.45** on 6,236 held-out lots. In the controlled scaling experiment, training averaged **23.48 ± 0.14 s on one node** and **61.38 ± 6.43 s on two nodes** (three seeds; sample SD). Speedup was **0.3826**, so this small CPU model became slower with DDP. The search did not establish an accuracy improvement over the fixed baseline. Actual billing is still delayed; the report labels public-rate estimates as VM-only proxies.

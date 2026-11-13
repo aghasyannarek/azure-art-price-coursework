@@ -65,3 +65,6 @@ Sample standard deviation-ը ցույց է տալիս երեք դիտարկմա�
 `reports/evidence/jobs/`-ում պահպանված են run/history/manifest ֆայլերը, package freeze-ը և Azure/MLflow summary-ն։ `reports/job-index.jsonl`-ը կապում է job ID-ները source commit-ի հետ։ Մեծ logs-ը և միջանկյալ checkpoints-ը տեղային `downloads/`-ում ու Azure-ում են։ Սկզբնական DOCX-ի տեքստը `docs/source/coursework-brief.md`-ում է։
 
 Վերջնական թվերը ներկայացնել միայն ավարտված փորձերի հաշվետվությունից։ Նախնական մեկ զույգի արդյունքը չի փոխարինում երեք զույգի վերջնական ամփոփմանը։
+
+
+Ամբողջական ներկայացման խոսքը և ցուցադրության հերթականությունը՝ [խոսքի տեքստում](07-presentation-script.md)։ Սլայդները՝ [PowerPoint ֆայլում](../presentation/defense-hy.pptx)։
