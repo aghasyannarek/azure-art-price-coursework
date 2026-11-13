@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+display_name: art-price-frozen-model-evaluation
+experiment_name: art-price-final-evaluation
+code: ../../
+compute: azureml:art-cpu
+environment: azureml:art-price-cpu:1
+inputs:
+  data:
+    type: uri_folder
+    path: azureml:art-prices:2
+    mode: download
+  model:
+    type: custom_model
+    path: azureml:art-price-regressor:1
+    mode: download
+command: >-
+  python -m src.evaluate --data ${{inputs.data}}
+  --model-dir ${{inputs.model}} --output outputs
+resources:
+  instance_count: 1
+limits:
+  timeout: 900

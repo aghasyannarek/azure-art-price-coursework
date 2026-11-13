@@ -17,3 +17,6 @@ downloads/
 *.npz
 .DS_Store
 reports/azure-quota-check.json
+
+# The selected compact checkpoint is a coursework deliverable.
+!models/best/model.pt

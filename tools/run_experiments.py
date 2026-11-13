@@ -20,9 +20,17 @@ WORKSPACE = "ml-art-coursework"
 
 def az(arguments):
     scope = ["-g", GROUP] + ([] if arguments[0] == "workspace" else ["-w", WORKSPACE])
-    result = subprocess.run(["az", "ml", *arguments, *scope,
-                             "-o", "json", "--only-show-errors"], capture_output=True, text=True, check=True)
-    return json.loads(result.stdout)
+    command = ["az", "ml", *arguments, *scope, "-o", "json", "--only-show-errors"]
+    attempts = 5 if arguments[1] in {"show", "list"} else 1
+    for attempt in range(attempts):
+        result = subprocess.run(command, capture_output=True, text=True)
+        if result.returncode == 0:
+            return json.loads(result.stdout)
+        if attempt + 1 == attempts:
+            raise RuntimeError(f"Azure {arguments[:2]} failed: {result.stderr.strip()}")
+        print(f"Azure read failed; retry {attempt + 1}/{attempts}", flush=True)
+        time.sleep(10)
+
 
 
 def wait_for_job(name):
@@ -107,12 +115,14 @@ if __name__ == "__main__":
     parser.add_argument("--sweep", action="store_true", help="Run the six-trial random search after scaling")
     parser.add_argument("--collect", help="Collect one already completed job")
     parser.add_argument("--category", default="pilot", choices=["pilot", "scaling", "sweep", "final"])
+    parser.add_argument("--plan", type=Path, default=ROOT / "reports/experiment-plan.json",
+                        help="Use a new path for a new source revision; preserve earlier evidence")
     args = parser.parse_args()
     client = tracking_client()
     if args.collect:
         collect(args.collect, args.category, client=client)
         raise SystemExit(0)
-    plan_path = ROOT / "reports/experiment-plan.json"
+    plan_path = args.plan
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     if plan_path.exists():
         plan = json.loads(plan_path.read_text())
@@ -128,6 +138,10 @@ if __name__ == "__main__":
                 plan["jobs"][key] = {"job_name": submit(mode, seed)}
                 json_write(plan_path, plan)
             name = plan["jobs"][key]["job_name"]
+            cached = ROOT / "downloads/scaling" / name / "run.json"
+            if plan["jobs"][key].get("status") == "Completed" and cached.exists():
+                print(f"Reusing completed {name}", flush=True)
+                continue
             job = wait_for_job(name)
             collect(name, "scaling", job=job, client=client)
             plan["jobs"][key]["status"] = "Completed"

@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import subprocess
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -42,5 +43,23 @@ if __name__ == "__main__":
     with (root / "reports/job-index.jsonl").open("a") as f:
         f.write(json.dumps(record) + "\n")
     if a.wait:
-        subprocess.run(["az", "ml", "job", "stream", "--name", name, "-g", a.resource_group,
-                        "-w", a.workspace], check=True)
+        read_failures = 0
+        while True:
+            response = subprocess.run(["az", "ml", "job", "show", "--name", name,
+                                       "-g", a.resource_group, "-w", a.workspace,
+                                       "--query", "status", "-o", "tsv", "--only-show-errors"],
+                                      capture_output=True, text=True)
+            if response.returncode:
+                read_failures += 1
+                if read_failures >= 5:
+                    raise SystemExit(f"Five status reads failed; job {name} may still be running. Resume via Azure Studio.")
+                print("Azure status read failed; retrying", flush=True)
+                time.sleep(15)
+                continue
+            read_failures = 0
+            status = response.stdout.strip()
+            print(f"{name}: {status}", flush=True)
+            if status == "Completed": break
+            if status in {"Failed", "Canceled", "NotResponding", "Paused"}:
+                raise SystemExit(f"Job ended with {status}; inspect Azure Studio logs")
+            time.sleep(30)
