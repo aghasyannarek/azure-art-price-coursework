@@ -11,6 +11,12 @@ def load(path):
 
 
 class AzureConfigTests(unittest.TestCase):
+    def test_pilot_reserves_test_data_and_limits_work(self):
+        pilot = load("azure/jobs/smoke.yaml")
+        self.assertNotIn("--evaluate-test", pilot["command"])
+        self.assertEqual(pilot["inputs"]["epochs"], 2)
+        self.assertEqual(pilot["resources"]["instance_count"], 1)
+
     def test_scaling_jobs_change_only_topology_and_display_name(self):
         one, two = [load(f"azure/jobs/{name}.yaml") for name in ("baseline", "ddp")]
         self.assertEqual(one.pop("resources"), {"instance_count": 1})

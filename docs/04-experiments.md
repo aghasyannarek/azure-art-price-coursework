@@ -9,10 +9,10 @@
 Azure-ում կատարել մեկ փոքր փորձ՝ մինչև ամբողջական շարքը։ Սա ստուգում է environment build-ը, data access-ը և MLflow-ը։
 
 ```bash
-az ml job create --file azure/jobs/baseline.yaml --set inputs.epochs=2
+python tools/submit.py smoke --wait
 ```
 
-Այս job-ը pilot է․ այն չի խառնվում 30-epoch վերջնական խմբերի հետ։ Azure Studio-ում ստուգել log-երը, `outputs/model.pt`, `outputs/run.json` և MLflow metrics-ը։ Կոդի ուղղումներից հետո commit անել և նորից ստուգել։
+Այս job-ը երկու-epoch validation-only pilot է․ test-ը չի գնահատում և չի խառնվում 30-epoch վերջնական խմբերի հետ։ Azure Studio-ում ստուգել log-երը, `outputs/model.pt`, `outputs/run.json` և MLflow metrics-ը։ Կոդի ուղղումներից հետո commit անել և նորից ստուգել։
 
 ## Մեկ և երկու հանգույցի համեմատություն
 

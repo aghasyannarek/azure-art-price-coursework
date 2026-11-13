@@ -10,7 +10,7 @@ import yaml
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("mode", choices=["baseline", "ddp", "sweep"])
+    p.add_argument("mode", choices=["smoke", "baseline", "ddp", "sweep"])
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--resource-group", default="rg-art-coursework")
     p.add_argument("--workspace", default="ml-art-coursework")
