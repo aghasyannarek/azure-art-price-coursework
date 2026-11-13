@@ -27,7 +27,7 @@ Follow these guides in order:
 4. [Run the experiments and collect evidence](docs/04-experiments.md)
 5. [Create a GitHub repository and push the project](docs/05-github.md)
 
-The saved Azure response confirms sufficient CPU quota in `westeurope`. The next setup command is `bash tools/setup_azure.sh`; it provisions the workspace and supporting services, configures a cluster with 0–2 nodes, and registers the environment/data. Supporting services can incur charges. Training starts separately.
+West Europe has sufficient CPU quota, but Azure rejected workspace creation there because of region access restrictions. The next candidate is North Europe: run `bash tools/setup_azure.sh --region northeurope`. The script checks that region's quota, reuses the existing resource group, provisions the workspace and supporting services, configures a cluster with 0–2 nodes, and registers the environment/data. Supporting services can incur charges. Training starts separately. See the [actual setup status](reports/azure-setup-status.md).
 
 ## Project files
 

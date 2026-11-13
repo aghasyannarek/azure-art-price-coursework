@@ -21,18 +21,19 @@
 - Իրական v2 տվյալներով երկու-epoch տեղային ուսուցումը հաջող է։ Միայն validation-ն է գնահատվել․ վերջնական test-ը չի գնահատվել։
 - Prepared checksum-երը, train-only encoder-ի կրկնակի fit-ը, finite tensor-ները և shared artwork/image ID-ների split disjointness-ը ստուգված են։
 - Օգտատիրոջ terminal-ից Azure login-ը հաջող է, subscription-ը Enabled է, ML provider-ը Registered է։ Պահպանված 127-entry live պատասխանը հաստատում է `westeurope`-ում 20 regional և 6 DSv2-family ազատ dedicated vCPU՝ պահանջվող 4/4-ի դիմաց։ Matcher-ի DSv2/NDSv2 substring սխալը ուղղված է և regression test ունի։ Ապացույց՝ `reports/azure-quota-assessment.json` և դրա immutable source capture-ը։
-- Պատրաստված են `azure/workspace.yaml` և `tools/setup_azure.sh`՝ workspace/cluster/environment/data գրանցման համար։ Workspace YAML-ը բեռնվել է Azure SDK-ով, shell syntax-ը ստուգված է։ Cloud provisioning-ը դեռ չի կատարվել։
+- `rg-art-coursework` resource group-ը ստեղծված է։ `westeurope` workspace-ի template validation-ը ձախողվել է `RequestDisallowedByAzure` / `locationineligible` պատճառով։ Դա quota-ի խնդիր չէ։ Cluster/environment/data create քայլերը չեն կատարվել, training job չկա։ Մանրամասները՝ `reports/azure-setup-status.md`։
+- Setup-ը այժմ ունի `--region` տարբերակ, provider-ների progress, գոյություն ունեցող group-ի վերօգտագործում և cross-region workspace-ի պաշտպանություն։ Հաջորդ default candidate-ը `northeurope` է՝ դեռ չհաստատված quota/eligibility-ով։
 - Օգտատիրոջ terminal-ի setup-ը հաղորդվել է `OK` արդյունքով։ Այս session-ում full DDP test-ի կրկնությունը ընդհատվել է, քանի որ sandbox-ը արգելում է socket կապերը։ Այստեղ երկու-process արդյունքը անկախ չի հաստատվել։
 - Python ֆայլերի syntax compilation-ը, YAML parse-ը, baseline/DDP invariants-ը և shell syntax-ը ստուգված են։
 - Տեղադրված Azure ML SDK-ով baseline/DDP job-երի տեղային validation-ը հաջող է։ Sweep, compute և environment ֆայլերը հաջող բեռնվել են SDK schema loader-ով։ Սա cloud հասանելիության ստուգում չէ։
 
 ## Դեռ անհրաժեշտ է
 
-- Ստուգել իրական կրեդիտի մնացորդը, սակագինը և VM-ի փաստացի հասանելիությունը։ Quota-ն հաստատված է `westeurope`-ի capture-ի պահին։
+- Հաստատել այլ region-ի quota-ն ու deployment eligibility-ն, ստուգել իրական կրեդիտի մնացորդը, սակագինը և VM-ի հասանելիությունը։ `westeurope`-ը creation-ի համար մերժված է։
 - Ստեղծել cloud ռեսուրսները, կատարել առնվազն երեք զույգ scaling փորձ և առանձին sweep։
 - Լրացնել իրական արդյունքները, cost հաշվետվությունը և եզրակացությունները։
 - Հաստատել GitHub login-ը, ստեղծել remote պահոցը և push անել։
 
 ## Session-ի սահմանափակումները
 
-`az account show`-ը տեղային cache-ից ցույց է տվել enabled subscription, իսկ `ml` extension-ը տեղադրված է։ Live Azure հարցումը ձախողվել է DNS/network սահմանափակման պատճառով։ `gh auth status`-ը նույնպես ձախողվել է․ սովորական terminal-ից պետք է ստուգել մուտքը։ 2026-11-13-ին dataset-ի download-ը այս session-ից նույնպես ձախողվել է DNS/network սահմանափակմամբ։ Azure ռեսուրսներ և remote GitHub պահոց այս session-ից չեն ստեղծվել։ Ոչ մի գումար չի ծախսվել այս session-ի cloud հրամաններով։
+Այս agent session-ի live Azure հարցումները սահմանափակված են ցանցով․ cloud հրամանները կատարվում են օգտատիրոջ terminal-ից։ Դրա փաստացի output-ը հիմք է setup-ի վիճակին։ `rg-art-coursework`-ի ստեղծումը հաստատված է, իսկ workspace-ը region policy-ով մերժվել է։ `gh auth status`-ը նախորդ ստուգման ժամանակ ձախողվել է․ սովորական terminal-ից պետք է ստուգել մուտքը։ Remote GitHub պահոց դեռ չի ստեղծվել։

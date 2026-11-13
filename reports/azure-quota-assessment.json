@@ -25,5 +25,14 @@
     }
   ],
   "limitation": "Quota is sufficient at the captured time; VM availability, credit balance/expiry and provisioning success are separate checks.",
-  "correction": "The previous substring matcher also matched NDSv2 GPU quota. Exact family matching excludes it."
+  "correction": "The previous substring matcher also matched NDSv2 GPU quota. Exact family matching excludes it.",
+  "deployment_follow_up": {
+    "source": "User-provided Azure CLI output, 2026-11-13",
+    "region": "westeurope",
+    "resource_group_created": true,
+    "workspace_validation": "failed",
+    "code": "RequestDisallowedByAzure",
+    "reason": "locationineligible; selected region is not accepting new customers",
+    "next_candidate": "northeurope; quota and eligibility unverified"
+  }
 }

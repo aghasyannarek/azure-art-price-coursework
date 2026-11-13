@@ -155,7 +155,7 @@ def failure_message(error):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--region", default="westeurope")
+    p.add_argument("--region", default="northeurope")
     p.add_argument("--diagnose", action="store_true", help="Print all returned quota names, types, limits and usage; omit resource IDs")
     p.add_argument("--output", default="reports/azure-quota-check.json")
     a = p.parse_args()

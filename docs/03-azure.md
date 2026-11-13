@@ -1,6 +1,8 @@
 # Azure միջավայրի ստեղծում
 
-Հրամանները կատարել նախագծի արմատից՝ սովորական տեղային terminal-ում, որտեղ հասանելի է ինտերնետը։ Login-ը հաջող է, subscription-ը Enabled է, ML provider-ը Registered է։ 2026-11-13-ի live պատասխանում `westeurope`-ի regional dedicated quota-ն 20 ազատ vCPU է, իսկ DSv2 family quota-ն՝ 6։ Երկու `Standard_DS2_v2` հանգույցի համար անհրաժեշտ 4/4 vCPU պահանջը բավարարված է։ Ապացույց՝ [quota assessment](../reports/azure-quota-assessment.json)։ VM-ի տվյալ պահին հասանելիությունը և կրեդիտի մնացորդը սրանով չեն հաստատվում։
+Հրամանները կատարել նախագծի արմատից՝ սովորական տեղային terminal-ում, որտեղ հասանելի է ինտերնետը։ Login-ը հաջող է, subscription-ը Enabled է, ML provider-ը Registered է։ `westeurope`-ի quota-ն բավարար է, սակայն workspace creation-ը մերժվել է նոր հաճախորդների region-access սահմանափակմամբ։ Հաջորդ candidate-ը `northeurope` է․ դրա quota-ն և deployment eligibility-ն դեռ պետք է հաստատել։ Փաստացի ընթացքը՝ [setup status](../reports/azure-setup-status.md)։
+
+`locationineligible` դեպքում նույն region-ում կրկնվող creation փորձերը չեն լուծում խնդիրը։ Microsoft-ը խորհուրդ է տալիս ընտրել այլ region՝ [պաշտոնական ուղեցույց](https://learn.microsoft.com/en-us/azure/azure-resource-manager/troubleshooting/error-region-access-policy)։ Այս նախագծի համար հատուկ `westeurope` պահանջ չկա։
 
 ## Մուտք և բյուջե
 
@@ -26,7 +28,7 @@ az provider register --namespace Microsoft.Quota --wait
 Մինչև workspace ստեղծելը dedicated AML quota-ն ստուգել read-only REST հարցումով՝
 
 ```bash
-python tools/azure_preflight.py --region westeurope
+python tools/azure_preflight.py --region northeurope
 ```
 
 Այս գործիքը workspace չի պահանջում և ռեսուրս չի ստեղծում։ Այն ցույց է տալիս regional և DSv2 family հասանելի core-երը՝ առանց subscription ID-ն տպելու։ Երկու `Standard_DS2_v2` հանգույցի համար երկու սահմաններում էլ պետք է լինի առնվազն 4 ազատ vCPU։ Հիմք՝ [AML Usages API](https://learn.microsoft.com/en-us/rest/api/azureml/usages/list?view=rest-azureml-2025-12-01)։
@@ -34,7 +36,7 @@ python tools/azure_preflight.py --region westeurope
 Եթե ցուցադրվում է դատարկ `quota` կամ չճանաչված entry, կատարել diagnostic տարբերակը՝
 
 ```bash
-python tools/azure_preflight.py --region westeurope --diagnose
+python tools/azure_preflight.py --region northeurope --diagnose
 ```
 
 Այն ցույց է տալիս վերադարձված entry-ների ընդհանուր քանակը, names/types/limits/usage-ը և պահպանում `reports/azure-quota-check.json`-ում՝ առանց resource ID-ների։ Գործիքը հետևում է quota pagination-ին և չի խառնում workspace/low-priority սահմանները subscription dedicated quota-ի հետ։ Անծանոթ label-ի կամ իրական դատարկ պատասխանի դեպքում վիճակը `unresolved` է, ոչ զրո։ Եթե service-ը գրանցումից հետո վերադարձնում է 0 entry, հետագայում կրկնել․ շարունակական դատարկ պատասխանը պետք է լուծել Azure ML quota support-ի միջոցով։
@@ -45,10 +47,10 @@ Azure Portal → Cost Management + Billing բաժնում ստուգել կրե�
 
 ## Region և quota
 
-Ընտրված region-ը `westeurope` է, որտեղ պահանջվող AML quota-ն հաստատված է։ Բոլոր ռեսուրսները և համեմատվող փորձերը պահել նույն region-ում։ Երկու 2-vCPU հանգույցի համար անհրաժեշտ է առնվազն 4 dedicated AML CPU core։ Ընդհանուր VM quota-ն կարող է տարբերվել AML quota-ից։ Workspace-ը ստեղծելուց հետո region-ի ցուցակված VM չափերը կարելի է դիտել՝
+Հաջորդ region candidate-ը `northeurope` է։ Նախորդ `westeurope` quota-ն այստեղ չի փոխանցվում․ script-ը նորից հարցնում է տվյալ region-ի AML quota-ն։ Workspace-ը, training cluster-ը և հարակից ծառայությունները պահել ընտրված նույն region-ում։ Երկու 2-vCPU հանգույցի համար անհրաժեշտ է առնվազն 4 dedicated AML CPU core։ Workspace-ը ստեղծելուց հետո region-ի ցուցակված VM չափերը կարելի է դիտել՝
 
 ```bash
-az ml compute list-sizes --location westeurope --resource-group rg-art-coursework --workspace-name ml-art-coursework -o table
+az ml compute list-sizes --location northeurope --resource-group rg-art-coursework --workspace-name ml-art-coursework -o table
 ```
 
 Եթե quota-ն բավարար չէ, խնդրել ավելացում կամ ընտրել region/չափ, որտեղ թույլատրված են առնվազն երկու միատեսակ CPU հանգույց։ Բոլոր համեմատվող փորձերն անել նույն VM տեսակի վրա։ Եթե երկու հանգույցը չի թույլատրվում, դա տեխնիկական արգելք է, որը պետք է լուծել․ երկու տեղային գործընթացը չի փոխարինում պահանջվող բազմահանգույց Azure փորձին։
@@ -58,12 +60,14 @@ az ml compute list-sizes --location westeurope --resource-group rg-art-coursewor
 Հետևյալ script-ը ստեղծում է վճարովի ծառայությունների ռեսուրսներ։ Նախ ստուգել կրեդիտի մնացորդը և budget-ը։ Script-ը գրանցում է անհրաժեշտ provider-ները, թարմացնում է quota-ն, ստուգում prepared dataset-ը, հետո ստեղծում resource group-ը, workspace-ը, zero-minimum-node cluster-ը և գրանցում environment/data asset-ները։ Այն training job չի submit անում։
 
 ```bash
-bash tools/setup_azure.sh
+bash tools/setup_azure.sh --region northeurope
 ```
 
 `azure/compute.yaml`-ում min=0, max=2, idle timeout=120 վայրկյան։ Դրանք նվազեցնում են ծախսը, սակայն չեն սահմանում ողջ subscription-ի hard cap։ Workspace-ի storage-ը, registry-ը և monitoring-ը կարող են վճար ունենալ նաև compute=0 ժամանակ։ Անհրաժեշտ չէ ստեղծել մշտապես միացված compute instance կամ online endpoint այս աշխատանքի համար։
 
-Workspace-ի կարգավորումը `azure/workspace.yaml`-ում է՝ `ml-art-coursework` անունով։ Script-ը հրամաններում group/workspace-ը փոխանցում է բացահայտ, ուստի գլոբալ CLI default-ները չի փոխում։
+Workspace-ի կարգավորումը `azure/workspace.yaml`-ում է՝ `ml-art-coursework` անունով և `northeurope` default region-ով։ `--region` տարբերակը բացահայտ փոխանցվում է quota check-ին և workspace creation-ին։ Script-ը արդեն Registered provider-ները կրկին չի գրանցում և ցուցադրում է ընթացիկ stage-ը։ Group/workspace-ը հրամաններում փոխանցվում է բացահայտ, ուստի գլոբալ CLI default-ները չեն փոխվում։
+
+Արդեն ստեղծված `rg-art-coursework` group-ը վերօգտագործվում է․ դրա metadata region-ը մնում է `westeurope`, իսկ նոր workspace-ն ու հարակից ծառայությունները ստեղծվում են ընտրված region-ում։ [Azure-ը թույլ է տալիս](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal) resource group-ի և դրա ներսի ռեսուրսների տարբեր region-ներ։ Եթե նույն անունով workspace արդեն կա այլ region-ում, script-ը կանգնում է և այն չի փորձում տեղափոխել։
 
 Environment-ը հղվում է կոնկրետ գրադարանների տարբերակներին և Python 3.11.14-ին։ Բազային container-ի `latest` tag-ը փոփոխական է․ առաջին հաջող կառուցումից հետո պահպանել resolved image URI/digest-ը Azure job/environment JSON-ի հետ։ Վերջնական փորձերի համար ցանկալի է `azure/environment.yaml`-ում ամրագրել այդ digest-ը և գրանցել նոր environment version՝ թարմացնելով երեք job ֆայլերի հղումները։ `pip-freeze.txt`-ը պահպանվում է յուրաքանչյուր փորձի արդյունքներում։
 
