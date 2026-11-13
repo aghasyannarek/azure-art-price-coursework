@@ -1,0 +1,29 @@
+{
+  "checked_utc": "2026-11-13T16:32:01.384167+00:00",
+  "source_url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Virtual%20Machines%27%20and%20armRegionName%20eq%20%27northeurope%27%20and%20armSkuName%20eq%20%27Standard_DS2_v2%27%20and%20priceType%20eq%20%27Consumption%27",
+  "rows": [
+    {
+      "currencyCode": "USD",
+      "tierMinimumUnits": 0.0,
+      "retailPrice": 0.132,
+      "unitPrice": 0.132,
+      "armRegionName": "northeurope",
+      "location": "EU North",
+      "effectiveStartDate": "2025-05-01T00:00:00Z",
+      "meterId": "b553abf1-9582-4795-a786-feeabed98f46",
+      "meterName": "DS2 v2",
+      "productId": "DZH318Z0BQ4C",
+      "skuId": "DZH318Z0BQ4C/01BB",
+      "productName": "Virtual Machines DSv2 Series",
+      "skuName": "DS2 v2",
+      "serviceName": "Virtual Machines",
+      "serviceId": "DZH313Z7MMC8",
+      "serviceFamily": "Compute",
+      "unitOfMeasure": "1 Hour",
+      "type": "Consumption",
+      "isPrimaryMeterRegion": false,
+      "armSkuName": "Standard_DS2_v2"
+    }
+  ],
+  "scope": "Public Linux VM retail rate; excludes storage, registry, network and any negotiated/credit adjustments."
+}

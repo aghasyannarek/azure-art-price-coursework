@@ -54,7 +54,7 @@ def build(root=Path(".")):
               "dropped_samples_per_epoch": results[0]["dropped_train_samples_per_epoch"]}
     json_write(root / "reports/scaling-summary.json", output)
     with (root / "reports/scaling-runs.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     data = root / "data/prepared/artworks-v2"

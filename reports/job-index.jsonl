@@ -1,0 +1,9 @@
+{"job_name": "art-smoke-42-20261113-163025-685618", "mode": "smoke", "seed": 42, "git_commit": "614d44b375c0f136cf46d4c1b676cad94c781747", "submitted_utc": "20261113-163025-685618"}
+{"job_name": "art-baseline-42-20261113-164210-475606", "mode": "baseline", "seed": 42, "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96", "submitted_utc": "20261113-164210-475606"}
+{"job_name": "art-ddp-42-20261113-164932-020211", "mode": "ddp", "seed": 42, "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96", "submitted_utc": "20261113-164932-020211"}
+{"job_name": "art-baseline-43-20261113-172404-613567", "mode": "baseline", "seed": 43, "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96", "submitted_utc": "20261113-172404-613567"}
+{"job_name": "art-ddp-43-20261113-173128-226726", "mode": "ddp", "seed": 43, "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96", "submitted_utc": "20261113-173128-226726"}
+{"job_name": "art-baseline-44-20261113-173441-625684", "mode": "baseline", "seed": 44, "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96", "submitted_utc": "20261113-173441-625684"}
+{"job_name": "art-ddp-44-20261113-173502-602388", "mode": "ddp", "seed": 44, "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96", "submitted_utc": "20261113-173502-602388"}
+{"job_name": "art-sweep-42-20261113-173523-415316", "mode": "sweep", "seed": 42, "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96", "submitted_utc": "20261113-173523-415316"}
+{"job_name": "art-final-evaluation-20261113-174717-658618", "mode": "final-evaluation", "git_commit": "81bdb4dca31a7121ef5f7951df9576a6e09da0b0", "submitted_utc": "2026-11-13T17:47:51.057905+00:00"}

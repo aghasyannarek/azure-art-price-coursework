@@ -1,0 +1,23 @@
+{
+  "job_name": "art-final-evaluation-20261113-174717-658618",
+  "status": "Completed",
+  "created_utc": "2026-11-13T17:47:50.496658+00:00",
+  "resources": {
+    "instance_count": 1,
+    "properties": {},
+    "shm_size": "2g"
+  },
+  "region": "northeurope",
+  "environment": "art-price-cpu:1",
+  "model": "art-price-regressor:1",
+  "mlflow": {
+    "status": "FINISHED",
+    "start_time_ms": 1794592094007,
+    "end_time_ms": 1794592121400,
+    "metrics": {
+      "test_rmse": 251.44978877539842,
+      "test_mae": 101.0773333334703,
+      "test_count": 6236.0
+    }
+  }
+}

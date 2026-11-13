@@ -1,0 +1,41 @@
+{
+  "job_name": "art-baseline-43-20261113-172404-613567",
+  "category": "scaling",
+  "status": "Completed",
+  "experiment_name": "art-price-scaling",
+  "created_utc": "2026-11-13T17:24:20.527363+00:00",
+  "resources": {
+    "instance_count": 1,
+    "properties": {},
+    "shm_size": "2g"
+  },
+  "distribution": {
+    "process_count_per_instance": 1,
+    "type": "pytorch"
+  },
+  "region": "northeurope",
+  "vm_size": "Standard_DS2_v2",
+  "environment": "art-price-cpu:1",
+  "data_asset": "art-prices:2",
+  "model_sha256": "13fa84c890e91d77fd7e2fc832dbf77319b49bdba3e9454d9fa59bfeec2c0631",
+  "model_bytes": 279869,
+  "collected_utc": "2026-11-13T17:31:25.297005+00:00",
+  "mlflow": {
+    "status": "FINISHED",
+    "start_time_ms": 1794590861753,
+    "end_time_ms": 1794591066272,
+    "metrics": {
+      "validation_rmse": 340.7189502175964,
+      "validation_mae": 112.78281387371923,
+      "best_epoch": 9.0,
+      "test_rmse": 243.5861929436855,
+      "test_mae": 97.2848559059946,
+      "test_count": 6236.0,
+      "process_group_setup_seconds": 0.009031409000044732,
+      "train_validation_loop_seconds": 36.06764648699999,
+      "train_seconds": 23.334821113000032,
+      "load_and_model_setup_seconds": 1.3965992189999952,
+      "script_seconds_before_artifact_upload": 40.90057455300001
+    }
+  }
+}

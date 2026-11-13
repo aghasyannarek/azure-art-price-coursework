@@ -1,0 +1,12 @@
+[
+  {
+    "epoch": 1,
+    "validation_rmse": 397.6400496527134,
+    "validation_mae": 118.83640414102487
+  },
+  {
+    "epoch": 2,
+    "validation_rmse": 387.8549890592146,
+    "validation_mae": 115.99461432721074
+  }
+]

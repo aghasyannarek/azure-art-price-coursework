@@ -1,0 +1,29 @@
+{
+  "job_name": "art-sweep-42-20261113-173523-415316_3",
+  "config": {
+    "epochs": 30,
+    "global_batch": 128,
+    "width": 64,
+    "learning_rate": 0.003,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "threads": 2
+  },
+  "metrics": {
+    "validation_rmse": 329.217248914448,
+    "best_epoch": 13
+  },
+  "dataset_sha256": "02df7bd1609f084ed4909e1bd4acd20a6310de3756ed112a7e3b4a5724f948ec",
+  "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96",
+  "timing": {
+    "process_group_setup_seconds": 0.007824540000001434,
+    "load_and_model_setup_seconds": 1.2482957580000402,
+    "train_seconds": 19.771660430000225,
+    "train_validation_loop_seconds": 29.63355495600001,
+    "script_seconds_before_artifact_upload": 33.65910755900006
+  },
+  "parent_sweep": "art-sweep-42-20261113-173523-415316",
+  "criterion": "minimum validation_rmse; job name breaks exact ties",
+  "selected_utc": "2026-11-13T17:47:06.966525+00:00",
+  "model_sha256": "598d811123c49e1b782cd5c47d9478f34c2a15e7b24532f27c4474755c7ad597"
+}

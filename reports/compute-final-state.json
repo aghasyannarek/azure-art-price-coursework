@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-11-13T17:52:25.411764+00:00",
+  "compute": "art-cpu",
+  "region": "northeurope",
+  "allocationState": "Steady",
+  "currentNodeCount": 0,
+  "targetNodeCount": 0,
+  "nodeStateCounts": {
+    "idleNodeCount": 0,
+    "leavingNodeCount": 0,
+    "preemptedNodeCount": 0,
+    "preparingNodeCount": 0,
+    "runningNodeCount": 0,
+    "unusableNodeCount": 0
+  },
+  "errors": null,
+  "scaleSettings": {
+    "maxNodeCount": 2,
+    "minNodeCount": 0,
+    "nodeIdleTimeBeforeScaleDown": "PT2M"
+  }
+}

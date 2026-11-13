@@ -1,0 +1,61 @@
+{
+  "config": {
+    "epochs": 30,
+    "global_batch": 128,
+    "width": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "seed": 43,
+    "threads": 2
+  },
+  "dataset_sha256": "02df7bd1609f084ed4909e1bd4acd20a6310de3756ed112a7e3b4a5724f948ec",
+  "dataset_kind": "real",
+  "currency": "EUR",
+  "metrics": {
+    "validation_rmse": 340.30635703243786,
+    "best_epoch": 9,
+    "test_mae": 97.13275190131003,
+    "test_rmse": 242.42878115801588,
+    "test_count": 6236
+  },
+  "world_size": 2,
+  "node_count": 2,
+  "ranks": [
+    {
+      "rank": 0,
+      "world_size": 2,
+      "hostname": "3d876ecbc810401cb1a560f863b2d44c000001",
+      "node_rank": "0",
+      "pid": 13,
+      "backend": "gloo",
+      "process_cpu_seconds": 83.420182,
+      "peak_process_rss_mb": 505.0546875
+    },
+    {
+      "rank": 1,
+      "world_size": 2,
+      "hostname": "3d876ecbc810401cb1a560f863b2d44c000000",
+      "node_rank": "1",
+      "pid": 13,
+      "backend": "gloo",
+      "process_cpu_seconds": 75.505661,
+      "peak_process_rss_mb": 365.6328125
+    }
+  ],
+  "job_name": "art-ddp-43-20261113-173128-226726",
+  "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96",
+  "versions": {
+    "python": "3.11.14",
+    "torch": "2.9.1+cpu",
+    "numpy": "2.2.6"
+  },
+  "timing": {
+    "process_group_setup_seconds": 0.4889067410000507,
+    "load_and_model_setup_seconds": 1.595414122999955,
+    "train_seconds": 68.6893239180003,
+    "train_validation_loop_seconds": 81.14014582800002,
+    "script_seconds_before_artifact_upload": 86.46769879700003
+  },
+  "samples_per_epoch": 29696,
+  "dropped_train_samples_per_epoch": 59
+}

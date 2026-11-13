@@ -21,7 +21,8 @@ def build():
 
 ## Արվեստի գործերի գների կանխատեսման մոդելների բաշխված ուսուցման և օպտիմալացման համակարգի մշակում Azure Cloud-ում
 
-Ուսանող՝ **Նարեկ Աղասյան**  
+Ուսանող՝ **Նարեկ Աղասյան**
+
 Փորձերի ամսաթիվ՝ **13 նոյեմբերի 2026 թ. (UTC)**
 
 [Ծրագրային պահոց](https://github.com/aghasyannarek/azure-art-price-coursework) · [Սկզբնական առաջադրանք](docs/source/coursework-brief.md) · [Չափումների ամփոփում](reports/experiment-results.md)

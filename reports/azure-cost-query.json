@@ -1,0 +1,45 @@
+{
+  "captured_utc": "2026-11-13T17:50:08.154904+00:00",
+  "scope": "rg-art-coursework",
+  "type": "ActualCost",
+  "timeframe": "MonthToDate",
+  "request": {
+    "type": "ActualCost",
+    "timeframe": "MonthToDate",
+    "dataset": {
+      "granularity": "Daily",
+      "aggregation": {
+        "totalCost": {
+          "name": "PreTaxCost",
+          "function": "Sum"
+        }
+      },
+      "grouping": [
+        {
+          "type": "Dimension",
+          "name": "ServiceName"
+        }
+      ]
+    }
+  },
+  "columns": [
+    {
+      "name": "PreTaxCost",
+      "type": "Number"
+    },
+    {
+      "name": "UsageDate",
+      "type": "Number"
+    },
+    {
+      "name": "ServiceName",
+      "type": "String"
+    },
+    {
+      "name": "Currency",
+      "type": "String"
+    }
+  ],
+  "rows": [],
+  "limitation": "Billing data may be delayed; empty rows do not establish zero incurred cost."
+}

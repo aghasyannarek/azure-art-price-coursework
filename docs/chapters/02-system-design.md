@@ -16,6 +16,16 @@
 
 ## 2.2. PyTorch DDP բաշխումը և համաժամացումը
 
+```mermaid
+flowchart LR
+    D[Versioned data and fixed grouped splits] --> A[Node 1: rank 0, batch 64]
+    D --> B[Node 2: rank 1, batch 64]
+    A <-->|Gradient all-reduce| B
+    A --> C[Global validation metrics and checkpoint]
+    B --> C
+    C --> M[MLflow and saved artifacts]
+```
+
 Azure-ում մեկ և երկու հանգույցի job-երը նույն code, environment և dataset reference-ներն ունեն։ Միակ հաշվարկային տարբերությունը `resources.instance_count`-ն է։ Յուրաքանչյուր հանգույցում գործարկվում է մեկ process։ Azure-ն փոխանցում է rank/world size և master հասցեի փոփոխականները, որոնցով ստեղծվում է process group-ը [1]։
 
 Յուրաքանչյուր epoch-ի սկզբում ստեղծվում է մեկ համընդհանուր shuffle՝ `seed+epoch` սկզբնարժեքով։ Յուրաքանչյուր global batch-ից rank-ը ստանում է իր հավասար մասը։ Չլրացած վերջին global batch-ը հեռացվում է երկու topology-ների համար նույն կերպ։ Հեռացված օրինակների քանակը պահպանվում է արդյունքներում։ Սա կանխում է training sampler-ի padding-ից առաջացող տարբերությունը։
@@ -30,4 +40,4 @@ Validation/test օրինակները բաժանվում են rank-ի քայլո�
 
 Ընտրության չափանիշը validation RMSE-ն է։ Sweep trial-երը test հավաքածու չեն գնահատում։ Հաղթող կարգավորումն ամրագրելուց հետո կատարվում է առանձին վերջնական գնահատում։
 
-MLflow-ում գրանցվում են պարամետրերը, epoch-ների validation չափումները, տվյալների hash-ը, ծրագրային տարբերակները և մոդելի ֆայլերը։ Առանձին `run.json`-ը թույլ է տալիս համեմատությունը վերարտադրել նաև ներբեռնված artifact-ներից։ CPU ժամանակը և process RSS-ը պահպանվում են յուրաքանչյուր rank-ի համար, իսկ VM-ի ընդհանուր օգտագործումը ստուգվում է Azure monitoring-ով։ [Աղբյուրներ](../references.md)։
+MLflow-ում գրանցվում են պարամետրերը, epoch-ների validation չափումները, տվյալների hash-ը, ծրագրային տարբերակները և մոդելի ֆայլերը։ Առանձին `run.json`-ը թույլ է տալիս համեմատությունը վերարտադրել նաև ներբեռնված artifact-ներից։ CPU ժամանակը և process RSS-ը պահպանվում են յուրաքանչյուր rank-ի համար։ Դրանք process-level չափումներ են և չեն ներկայացնում ամբողջ VM-ի CPU utilization-ը կամ օգտագործված RAM-ը։ Azure job metadata-ն լրացնում է հաշվարկային կոնֆիգուրացիայի ապացույցը։ [Աղբյուրներ](../references.md)։

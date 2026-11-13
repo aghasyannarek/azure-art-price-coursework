@@ -1,0 +1,14 @@
+{
+  "workspace": "ml-art-coursework",
+  "region": "northeurope",
+  "compute": "art-cpu",
+  "compute_provisioning_state": "Succeeded",
+  "size": "Standard_DS2_v2",
+  "min_instances": 0,
+  "max_instances": 2,
+  "idle_timeout_seconds_during_batch": 900,
+  "data_asset": "art-prices:2",
+  "environment": "art-price-cpu:1",
+  "github": "https://github.com/aghasyannarek/azure-art-price-coursework",
+  "github_visibility": "private"
+}

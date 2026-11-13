@@ -1,13 +1,12 @@
-# Փաստացի փորձերի արդյունքներ
+# Հաշվետվություններ և ապացույցներ
 
-Այս պանակում կան dataset-ի փաստացի review-ը, aggregate profile-ը, normalization քանակները, v2 manifest-ը և պատրաստման ստուգումները։ Իրական Azure training/scaling արդյունքներ դեռ չկան։
+Սկսել [իրական փորձերի ամփոփումից](experiment-results.md)։ Ամբողջական աշխատանքը՝ [COURSEWORK.md](../COURSEWORK.md)։
 
-Սկսել [տվյալների review-ից](data-review.md)։ `local-pilot.json`-ը երկու-epoch տեղային validation-only ծրագրային ստուգում է, ոչ Azure համեմատության կամ վերջնական test-ի արդյունք։
+- [Տվյալների review](data-review.md), profile, normalization և v2 manifest՝ իրական dataset-ի ստուգումներ։
+- [Scaling համեմատություն](comparison.md), [թվային ամփոփում](scaling-summary.json), [CSV](scaling-runs.csv) և `figures/`՝ երեք զույգ Azure job-երի արդյունքներ։
+- [Sweep](sweep-results.json)՝ բոլոր վեց trial-երը և validation-ով ամրագրված ընտրությունը։
+- [Վերջնական գնահատում](final-evaluation.json), [Azure/MLflow metadata](final-evaluation-job.json) և [անկախ վերահաշվարկ](result-verification.json)։
+- [Job evidence-ի բացատրություն](evidence/README.md), [image digest](environment-image.json), [Azure Monitor samples](azure-monitor.json)։
+- [Public VM rate](azure-retail-price.json), [փաստացի billing query](azure-cost-query.json), [compute lifecycle](compute-lifecycle.json)։ Billing rows-ը դեռ բացակայում են․ invoice total-ը հաստատված չէ։
 
-[Azure quota assessment](azure-quota-assessment.json)-ը փաստացի պահպանված Azure response-ի ուղղված դասակարգումն է․ բավարար է երկու DS2_v2 հանգույցի համար։ Source capture-ը `evidence/`-ում է։ Սա quota-ի ապացույց է, ոչ VM provisioning-ի կամ training-ի արդյունք։
-
-[Azure setup status](azure-setup-status.md)-ը փաստաթղթավորում է `westeurope`-ի region-access մերժումը և հաջորդ region candidate-ը։ Բավարար quota-ն deployment eligibility չի երաշխավորում։
-
-Փորձերից հետո այստեղ պահվում են dataset review-ը, տվյալների manifest-ի պատճենը, job ID-ների ցանկը, չափումների ամփոփումը, համապատասխան ապացույցները և ծախսի հաշվարկը։ `tools/compare.py`-ը փաստացի scaling artifact-ներից ստեղծում է `comparison.md`-ը։
-
-Սինթետիկ smoke test-ի տվյալները և unit test fixture-ները չեն օգտագործվում որպես կուրսայինի փորձարարական արդյունք։ Մեծ մոդելներն ու ամբողջական dataset-ները պահել առանձին, իսկ այստեղ նշել version/hash-ը և ստուգելի աղբյուրը։
+Գծապատկերների error bar-երը երեք կրկնությունների sample SD-ն են։ Timer-based cost proxy-ները չեն ներառում ամբողջ նախագծի allocated/idle և օժանդակ ծառայությունների արժեքը։ Միջանկյալ մեծ artifact-ները `downloads/` ignored պանակում և Azure-ում են։

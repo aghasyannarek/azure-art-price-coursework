@@ -1,0 +1,48 @@
+{
+  "config": {
+    "epochs": 2,
+    "global_batch": 128,
+    "width": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "threads": 2
+  },
+  "dataset_sha256": "02df7bd1609f084ed4909e1bd4acd20a6310de3756ed112a7e3b4a5724f948ec",
+  "dataset_kind": "real",
+  "currency": "EUR",
+  "metrics": {
+    "validation_rmse": 387.8549890592146,
+    "best_epoch": 2
+  },
+  "world_size": 1,
+  "node_count": 1,
+  "ranks": [
+    {
+      "rank": 0,
+      "world_size": 1,
+      "hostname": "fd5f57264b724444bb40c87a49a7d8c8000000",
+      "node_rank": "0",
+      "pid": 15,
+      "backend": "none",
+      "process_cpu_seconds": 8.275042,
+      "peak_process_rss_mb": 490.09375
+    }
+  ],
+  "job_name": "art-smoke-42-20261113-163025-685618",
+  "git_commit": "614d44b375c0f136cf46d4c1b676cad94c781747",
+  "versions": {
+    "python": "3.11.14",
+    "torch": "2.9.1+cpu",
+    "numpy": "2.2.6"
+  },
+  "timing": {
+    "process_group_setup_seconds": 0.008665999004733749,
+    "load_and_model_setup_seconds": 1.3523055580008077,
+    "train_seconds": 1.451586239010794,
+    "train_validation_loop_seconds": 4.469951180013595,
+    "script_seconds_before_artifact_upload": 8.91896094000549
+  },
+  "samples_per_epoch": 29696,
+  "dropped_train_samples_per_epoch": 59
+}

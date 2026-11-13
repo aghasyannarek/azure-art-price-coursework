@@ -1,0 +1,801 @@
+[
+  {
+    "name": {
+      "localizedValue": "CpuUtilization",
+      "value": "CpuUtilization"
+    },
+    "unit": "Count",
+    "primaryAggregationType": "Average",
+    "supportedAggregationTypes": [
+      "Average",
+      "Maximum",
+      "Minimum",
+      "Total"
+    ],
+    "dimensions": [
+      {
+        "localizedValue": "Scenario",
+        "value": "Scenario"
+      },
+      {
+        "localizedValue": "RunId",
+        "value": "runId"
+      },
+      {
+        "localizedValue": "NodeId",
+        "value": "NodeId"
+      },
+      {
+        "localizedValue": "ClusterName",
+        "value": "ClusterName"
+      }
+    ],
+    "metricAvailabilities": [
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT5M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT15M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT30M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT6H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT12H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "P1D"
+      }
+    ],
+    "namespace": "Microsoft.MachineLearningServices/workspaces"
+  },
+  {
+    "name": {
+      "localizedValue": "CpuUtilizationMillicores",
+      "value": "CpuUtilizationMillicores"
+    },
+    "unit": "Count",
+    "primaryAggregationType": "Average",
+    "supportedAggregationTypes": [
+      "Average",
+      "Maximum",
+      "Minimum",
+      "Total"
+    ],
+    "dimensions": [
+      {
+        "localizedValue": "RunId",
+        "value": "RunId"
+      },
+      {
+        "localizedValue": "InstanceId",
+        "value": "InstanceId"
+      },
+      {
+        "localizedValue": "ComputeName",
+        "value": "ComputeName"
+      }
+    ],
+    "metricAvailabilities": [
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT5M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT15M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT30M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT6H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT12H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "P1D"
+      }
+    ],
+    "namespace": "Microsoft.MachineLearningServices/workspaces"
+  },
+  {
+    "name": {
+      "localizedValue": "CpuCapacityMillicores",
+      "value": "CpuCapacityMillicores"
+    },
+    "unit": "Count",
+    "primaryAggregationType": "Average",
+    "supportedAggregationTypes": [
+      "Average",
+      "Maximum",
+      "Minimum",
+      "Total"
+    ],
+    "dimensions": [
+      {
+        "localizedValue": "RunId",
+        "value": "RunId"
+      },
+      {
+        "localizedValue": "InstanceId",
+        "value": "InstanceId"
+      },
+      {
+        "localizedValue": "ComputeName",
+        "value": "ComputeName"
+      }
+    ],
+    "metricAvailabilities": [
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT5M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT15M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT30M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT6H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT12H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "P1D"
+      }
+    ],
+    "namespace": "Microsoft.MachineLearningServices/workspaces"
+  },
+  {
+    "name": {
+      "localizedValue": "CpuUtilizationPercentage",
+      "value": "CpuUtilizationPercentage"
+    },
+    "unit": "Count",
+    "primaryAggregationType": "Average",
+    "supportedAggregationTypes": [
+      "Average",
+      "Maximum",
+      "Minimum",
+      "Total"
+    ],
+    "dimensions": [
+      {
+        "localizedValue": "RunId",
+        "value": "RunId"
+      },
+      {
+        "localizedValue": "InstanceId",
+        "value": "InstanceId"
+      },
+      {
+        "localizedValue": "ComputeName",
+        "value": "ComputeName"
+      }
+    ],
+    "metricAvailabilities": [
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT5M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT15M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT30M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT6H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT12H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "P1D"
+      }
+    ],
+    "namespace": "Microsoft.MachineLearningServices/workspaces"
+  },
+  {
+    "name": {
+      "localizedValue": "CpuMemoryUtilizationPercentage",
+      "value": "CpuMemoryUtilizationPercentage"
+    },
+    "unit": "Count",
+    "primaryAggregationType": "Average",
+    "supportedAggregationTypes": [
+      "Average",
+      "Maximum",
+      "Minimum",
+      "Total"
+    ],
+    "dimensions": [
+      {
+        "localizedValue": "RunId",
+        "value": "RunId"
+      },
+      {
+        "localizedValue": "InstanceId",
+        "value": "InstanceId"
+      },
+      {
+        "localizedValue": "ComputeName",
+        "value": "ComputeName"
+      }
+    ],
+    "metricAvailabilities": [
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT5M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT15M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT30M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT6H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT12H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "P1D"
+      }
+    ],
+    "namespace": "Microsoft.MachineLearningServices/workspaces"
+  },
+  {
+    "name": {
+      "localizedValue": "CpuMemoryUtilizationMegabytes",
+      "value": "CpuMemoryUtilizationMegabytes"
+    },
+    "unit": "Count",
+    "primaryAggregationType": "Average",
+    "supportedAggregationTypes": [
+      "Average",
+      "Maximum",
+      "Minimum",
+      "Total"
+    ],
+    "dimensions": [
+      {
+        "localizedValue": "RunId",
+        "value": "RunId"
+      },
+      {
+        "localizedValue": "InstanceId",
+        "value": "InstanceId"
+      },
+      {
+        "localizedValue": "ComputeName",
+        "value": "ComputeName"
+      }
+    ],
+    "metricAvailabilities": [
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT5M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT15M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT30M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT6H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT12H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "P1D"
+      }
+    ],
+    "namespace": "Microsoft.MachineLearningServices/workspaces"
+  },
+  {
+    "name": {
+      "localizedValue": "CpuMemoryCapacityMegabytes",
+      "value": "CpuMemoryCapacityMegabytes"
+    },
+    "unit": "Count",
+    "primaryAggregationType": "Average",
+    "supportedAggregationTypes": [
+      "Average",
+      "Maximum",
+      "Minimum",
+      "Total"
+    ],
+    "dimensions": [
+      {
+        "localizedValue": "RunId",
+        "value": "RunId"
+      },
+      {
+        "localizedValue": "InstanceId",
+        "value": "InstanceId"
+      },
+      {
+        "localizedValue": "ComputeName",
+        "value": "ComputeName"
+      }
+    ],
+    "metricAvailabilities": [
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT5M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT15M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT30M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT6H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT12H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "P1D"
+      }
+    ],
+    "namespace": "Microsoft.MachineLearningServices/workspaces"
+  },
+  {
+    "name": {
+      "localizedValue": "Total Nodes",
+      "value": "Total Nodes"
+    },
+    "unit": "Count",
+    "primaryAggregationType": "Average",
+    "supportedAggregationTypes": [
+      "Average",
+      "Maximum",
+      "Minimum",
+      "Total"
+    ],
+    "dimensions": [
+      {
+        "localizedValue": "Scenario",
+        "value": "Scenario"
+      },
+      {
+        "localizedValue": "Cluster Name",
+        "value": "ClusterName"
+      }
+    ],
+    "metricAvailabilities": [
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT5M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT15M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT30M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT6H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT12H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "P1D"
+      }
+    ],
+    "namespace": "Microsoft.MachineLearningServices/workspaces"
+  },
+  {
+    "name": {
+      "localizedValue": "Active Nodes",
+      "value": "Active Nodes"
+    },
+    "unit": "Count",
+    "primaryAggregationType": "Average",
+    "supportedAggregationTypes": [
+      "Average",
+      "Maximum",
+      "Minimum",
+      "Total"
+    ],
+    "dimensions": [
+      {
+        "localizedValue": "Scenario",
+        "value": "Scenario"
+      },
+      {
+        "localizedValue": "Cluster Name",
+        "value": "ClusterName"
+      }
+    ],
+    "metricAvailabilities": [
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT5M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT15M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT30M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT6H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT12H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "P1D"
+      }
+    ],
+    "namespace": "Microsoft.MachineLearningServices/workspaces"
+  },
+  {
+    "name": {
+      "localizedValue": "Idle Nodes",
+      "value": "Idle Nodes"
+    },
+    "unit": "Count",
+    "primaryAggregationType": "Average",
+    "supportedAggregationTypes": [
+      "Average",
+      "Maximum",
+      "Minimum",
+      "Total"
+    ],
+    "dimensions": [
+      {
+        "localizedValue": "Scenario",
+        "value": "Scenario"
+      },
+      {
+        "localizedValue": "Cluster Name",
+        "value": "ClusterName"
+      }
+    ],
+    "metricAvailabilities": [
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT5M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT15M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT30M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT6H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT12H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "P1D"
+      }
+    ],
+    "namespace": "Microsoft.MachineLearningServices/workspaces"
+  },
+  {
+    "name": {
+      "localizedValue": "Unusable Nodes",
+      "value": "Unusable Nodes"
+    },
+    "unit": "Count",
+    "primaryAggregationType": "Average",
+    "supportedAggregationTypes": [
+      "Average",
+      "Maximum",
+      "Minimum",
+      "Total"
+    ],
+    "dimensions": [
+      {
+        "localizedValue": "Scenario",
+        "value": "Scenario"
+      },
+      {
+        "localizedValue": "Cluster Name",
+        "value": "ClusterName"
+      }
+    ],
+    "metricAvailabilities": [
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT5M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT15M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT30M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT6H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT12H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "P1D"
+      }
+    ],
+    "namespace": "Microsoft.MachineLearningServices/workspaces"
+  },
+  {
+    "name": {
+      "localizedValue": "Preempted Nodes",
+      "value": "Preempted Nodes"
+    },
+    "unit": "Count",
+    "primaryAggregationType": "Average",
+    "supportedAggregationTypes": [
+      "Average",
+      "Maximum",
+      "Minimum",
+      "Total"
+    ],
+    "dimensions": [
+      {
+        "localizedValue": "Scenario",
+        "value": "Scenario"
+      },
+      {
+        "localizedValue": "Cluster Name",
+        "value": "ClusterName"
+      }
+    ],
+    "metricAvailabilities": [
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT5M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT15M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT30M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT6H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT12H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "P1D"
+      }
+    ],
+    "namespace": "Microsoft.MachineLearningServices/workspaces"
+  },
+  {
+    "name": {
+      "localizedValue": "Leaving Nodes",
+      "value": "Leaving Nodes"
+    },
+    "unit": "Count",
+    "primaryAggregationType": "Average",
+    "supportedAggregationTypes": [
+      "Average",
+      "Maximum",
+      "Minimum",
+      "Total"
+    ],
+    "dimensions": [
+      {
+        "localizedValue": "Scenario",
+        "value": "Scenario"
+      },
+      {
+        "localizedValue": "Cluster Name",
+        "value": "ClusterName"
+      }
+    ],
+    "metricAvailabilities": [
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT5M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT15M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT30M"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT1H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT6H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "PT12H"
+      },
+      {
+        "retention": "P93D",
+        "timeGrain": "P1D"
+      }
+    ],
+    "namespace": "Microsoft.MachineLearningServices/workspaces"
+  }
+]

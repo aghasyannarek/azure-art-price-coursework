@@ -6,7 +6,15 @@
 
 This project implements a small PyTorch metadata regressor, one-node and two-node CPU DDP training, a separate Azure hyperparameter sweep, and MLflow tracking. The coursework text and instructions are Markdown files.
 
-**Status: 42,246 reviewed print-auction lots prepared; a two-epoch local validation-only training check passed. Azure scaling, tuning and final test evaluation remain pending.** See the [data review](reports/data-review.md) and [current status](docs/STATUS.md).
+**Completed:** six real Azure scaling runs, a separate six-trial search, and held-out evaluation of the frozen search winner. All 31 local software tests passed.
+
+- **[Read the complete Armenian coursework](COURSEWORK.md)**
+- [Measured results, charts and limitations](reports/experiment-results.md)
+- [Defense and explanation guide](docs/06-defense.md)
+- [Selected checkpoint and provenance](models/best/selection.json)
+
+The search winner scored **MAE €101.08 / RMSE €251.45** on 6,236 held-out lots. In the controlled scaling experiment, training averaged **23.48 ± 0.14 s on one node** and **61.38 ± 6.43 s on two nodes** (three seeds; sample SD). Speedup was **0.3826**, so this small CPU model became slower with DDP. The search did not establish an accuracy improvement over the fixed baseline. Actual billing is still delayed; the report labels public-rate estimates as VM-only proxies.
+
 
 ## Start here
 
@@ -26,8 +34,11 @@ Follow these guides in order:
 3. [Create the Azure workspace and bounded CPU cluster](docs/03-azure.md)
 4. [Run the experiments and collect evidence](docs/04-experiments.md)
 5. [Create a GitHub repository and push the project](docs/05-github.md)
+6. [Understand and defend the coursework](docs/06-defense.md)
 
-West Europe has sufficient CPU quota, but Azure rejected workspace creation there because of region access restrictions. The next candidate is North Europe: run `bash tools/setup_azure.sh --region northeurope`. The script checks that region's quota, reuses the existing resource group, provisions the workspace and supporting services, configures a cluster with 0–2 nodes, and registers the environment/data. Supporting services can incur charges. Training starts separately. See the [actual setup status](reports/azure-setup-status.md).
+The workspace is running in **North Europe**, with a dedicated `Standard_DS2_v2` cluster limited to 0–2 nodes. West Europe rejected new-customer deployment despite sufficient quota; the region change resolved setup. Supporting storage and registry services persist when compute scales to zero. See the [verified setup evidence](reports/azure-verified-setup.json).
+
+Private GitHub repository: [aghasyannarek/azure-art-price-coursework](https://github.com/aghasyannarek/azure-art-price-coursework).
 
 ## Project files
 
@@ -37,9 +48,11 @@ tools/               Setup, dataset preparation, job submission and comparison
 azure/               Versioned environment, data asset and cluster YAML
 azure/jobs/          One-node, two-node DDP and separate sweep jobs
 docs/source/         Original coursework brief converted to Markdown
-docs/chapters/       Armenian theoretical/design chapters and experiment plan
-reports/             Actual exported evidence and comparison after cloud runs
-tests/               Leakage, batching, comparison and PyTorch runtime checks
+docs/chapters/       Completed Armenian coursework chapters
+reports/             Exported evidence, measured comparisons and figures
+tests/               Leakage, batching, evaluation and PyTorch runtime checks
+models/best/         Compact frozen search winner and train-fitted encoder
+COURSEWORK.md        Complete assembled Armenian manuscript
 ```
 
 ## Local software check
@@ -66,3 +79,19 @@ Training uses MSE on `log1p(price)`; MAE and RMSE are measured after converting 
 Source: Mauer (2024), [Art auction result of prints](https://doi.org/10.18150/AEQF8C), RepOD, version 1.0, ODbL 1.0. The reviewed `Sheet1` has 60,060 records; normalization retains 42,246 distinct print-auction lots. The accompanying [publication](https://doi.org/10.3390/app142311006) identifies EUR as the price unit. Grouping combines artist/title, auction lot and image identities. Residual aliases and generic-title grouping remain limitations. Raw and transformed data are excluded from Git; source attribution, preparation scripts, hashes and aggregate checks are included.
 
 See the [bibliography](docs/references.md). Azure job design follows Microsoft's [distributed training](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-train-distributed-gpu?view=azureml-api-2) and [sweep](https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-job-sweep?view=azureml-api-2) documentation.
+
+## Use the saved model
+
+After installing dependencies, prediction does not require Azure or the raw dataset:
+
+```bash
+python -m src.predict --model-dir models/best --input examples/artworks.csv --output predictions.csv
+```
+
+The example input is illustrative. Input columns are `artwork_id,year,area,artist,technique,signature,condition`; `area` is the same outer-area proxy in cm² used during preparation. Predictions are EUR and inherit the documented dataset limitations.
+
+## Evidence and compute lifecycle
+
+The training source is frozen at `588174c35f3c899c99e7234028f86dc3b7c65e96`; later commits add reporting and frozen-model evaluation. [Job evidence](reports/evidence/README.md) records both training configuration and actual cloud artifacts. The cluster minimum is zero, maximum two, and idle timeout was restored to 120 seconds after the batch. A [final live check](reports/compute-final-state.json) confirmed **zero allocated compute nodes**. Workspace storage and registry remain available for coursework review.
+
+Raw/prepared data, local environments, full logs and intermediate checkpoints are excluded from Git. Scripts, attribution, hashes, aggregate evidence and the selected 123 KiB checkpoint are included. Refresh delayed billing later with `python -m tools.capture_cost`.

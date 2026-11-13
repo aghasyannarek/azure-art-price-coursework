@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "numpy_metrics": {
+    "test_count": 6236,
+    "test_mae": 101.07733096510701,
+    "test_rmse": 251.44978202194434
+  },
+  "cloud_metrics": {
+    "test_mae": 101.0773333334703,
+    "test_rmse": 251.44978877539842,
+    "test_count": 6236
+  },
+  "relative_tolerance": 1e-06,
+  "checkpoint_data_encoder_hashes_match": true,
+  "selection_predates_evaluation_job": true,
+  "winner_uses_validation_only": true
+}

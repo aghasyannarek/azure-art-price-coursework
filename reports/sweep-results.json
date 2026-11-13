@@ -1,0 +1,184 @@
+{
+  "parent_sweep": "art-sweep-42-20261113-173523-415316",
+  "trials": [
+    {
+      "job_name": "art-sweep-42-20261113-173523-415316_1",
+      "config": {
+        "epochs": 30,
+        "global_batch": 128,
+        "width": 128,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0001,
+        "seed": 42,
+        "threads": 2
+      },
+      "metrics": {
+        "validation_rmse": 330.21159602299014,
+        "best_epoch": 13
+      },
+      "dataset_sha256": "02df7bd1609f084ed4909e1bd4acd20a6310de3756ed112a7e3b4a5724f948ec",
+      "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96",
+      "timing": {
+        "process_group_setup_seconds": 0.015217859000017597,
+        "load_and_model_setup_seconds": 1.2906555609999941,
+        "train_seconds": 25.014396441000144,
+        "train_validation_loop_seconds": 34.75248406999998,
+        "script_seconds_before_artifact_upload": 38.81294058000003
+      }
+    },
+    {
+      "job_name": "art-sweep-42-20261113-173523-415316_0",
+      "config": {
+        "epochs": 30,
+        "global_batch": 128,
+        "width": 64,
+        "learning_rate": 0.001,
+        "weight_decay": 0.001,
+        "seed": 42,
+        "threads": 2
+      },
+      "metrics": {
+        "validation_rmse": 334.8946764248979,
+        "best_epoch": 28
+      },
+      "dataset_sha256": "02df7bd1609f084ed4909e1bd4acd20a6310de3756ed112a7e3b4a5724f948ec",
+      "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96",
+      "timing": {
+        "process_group_setup_seconds": 0.010941645000002609,
+        "load_and_model_setup_seconds": 1.3699252019999903,
+        "train_seconds": 19.93656479299983,
+        "train_validation_loop_seconds": 35.25315373699999,
+        "script_seconds_before_artifact_upload": 39.052615076999984
+      }
+    },
+    {
+      "job_name": "art-sweep-42-20261113-173523-415316_2",
+      "config": {
+        "epochs": 30,
+        "global_batch": 128,
+        "width": 64,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.001,
+        "seed": 42,
+        "threads": 2
+      },
+      "metrics": {
+        "validation_rmse": 347.5297288690179,
+        "best_epoch": 30
+      },
+      "dataset_sha256": "02df7bd1609f084ed4909e1bd4acd20a6310de3756ed112a7e3b4a5724f948ec",
+      "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96",
+      "timing": {
+        "process_group_setup_seconds": 0.03276115099993149,
+        "load_and_model_setup_seconds": 1.3541295369999489,
+        "train_seconds": 18.71060257199997,
+        "train_validation_loop_seconds": 32.23582276700006,
+        "script_seconds_before_artifact_upload": 36.21060714099997
+      }
+    },
+    {
+      "job_name": "art-sweep-42-20261113-173523-415316_3",
+      "config": {
+        "epochs": 30,
+        "global_batch": 128,
+        "width": 64,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0001,
+        "seed": 42,
+        "threads": 2
+      },
+      "metrics": {
+        "validation_rmse": 329.217248914448,
+        "best_epoch": 13
+      },
+      "dataset_sha256": "02df7bd1609f084ed4909e1bd4acd20a6310de3756ed112a7e3b4a5724f948ec",
+      "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96",
+      "timing": {
+        "process_group_setup_seconds": 0.007824540000001434,
+        "load_and_model_setup_seconds": 1.2482957580000402,
+        "train_seconds": 19.771660430000225,
+        "train_validation_loop_seconds": 29.63355495600001,
+        "script_seconds_before_artifact_upload": 33.65910755900006
+      }
+    },
+    {
+      "job_name": "art-sweep-42-20261113-173523-415316_4",
+      "config": {
+        "epochs": 30,
+        "global_batch": 128,
+        "width": 256,
+        "learning_rate": 0.003,
+        "weight_decay": 0.001,
+        "seed": 42,
+        "threads": 2
+      },
+      "metrics": {
+        "validation_rmse": 332.1514371669691,
+        "best_epoch": 13
+      },
+      "dataset_sha256": "02df7bd1609f084ed4909e1bd4acd20a6310de3756ed112a7e3b4a5724f948ec",
+      "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96",
+      "timing": {
+        "process_group_setup_seconds": 0.008589417999928628,
+        "load_and_model_setup_seconds": 1.3538382080000702,
+        "train_seconds": 37.263044081999396,
+        "train_validation_loop_seconds": 56.17550356299989,
+        "script_seconds_before_artifact_upload": 60.797414591999996
+      }
+    },
+    {
+      "job_name": "art-sweep-42-20261113-173523-415316_5",
+      "config": {
+        "epochs": 30,
+        "global_batch": 128,
+        "width": 256,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0001,
+        "seed": 42,
+        "threads": 2
+      },
+      "metrics": {
+        "validation_rmse": 331.8140694643911,
+        "best_epoch": 28
+      },
+      "dataset_sha256": "02df7bd1609f084ed4909e1bd4acd20a6310de3756ed112a7e3b4a5724f948ec",
+      "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96",
+      "timing": {
+        "process_group_setup_seconds": 0.008307237000053647,
+        "load_and_model_setup_seconds": 1.281200531999957,
+        "train_seconds": 33.36092223500032,
+        "train_validation_loop_seconds": 45.36208749599996,
+        "script_seconds_before_artifact_upload": 49.071217619000095
+      }
+    }
+  ],
+  "selection": {
+    "job_name": "art-sweep-42-20261113-173523-415316_3",
+    "config": {
+      "epochs": 30,
+      "global_batch": 128,
+      "width": 64,
+      "learning_rate": 0.003,
+      "weight_decay": 0.0001,
+      "seed": 42,
+      "threads": 2
+    },
+    "metrics": {
+      "validation_rmse": 329.217248914448,
+      "best_epoch": 13
+    },
+    "dataset_sha256": "02df7bd1609f084ed4909e1bd4acd20a6310de3756ed112a7e3b4a5724f948ec",
+    "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96",
+    "timing": {
+      "process_group_setup_seconds": 0.007824540000001434,
+      "load_and_model_setup_seconds": 1.2482957580000402,
+      "train_seconds": 19.771660430000225,
+      "train_validation_loop_seconds": 29.63355495600001,
+      "script_seconds_before_artifact_upload": 33.65910755900006
+    },
+    "parent_sweep": "art-sweep-42-20261113-173523-415316",
+    "criterion": "minimum validation_rmse; job name breaks exact ties",
+    "selected_utc": "2026-11-13T17:47:06.966525+00:00",
+    "model_sha256": "598d811123c49e1b782cd5c47d9478f34c2a15e7b24532f27c4474755c7ad597"
+  }
+}

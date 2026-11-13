@@ -1,0 +1,7 @@
+{
+  "purpose": "Descriptive train-median reference; not used in search or selection",
+  "train_median_price_eur": 90.0,
+  "test_count": 6236,
+  "test_mae": 123.60423348300192,
+  "test_rmse": 325.8266277341417
+}

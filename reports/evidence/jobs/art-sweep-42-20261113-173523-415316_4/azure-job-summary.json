@@ -1,0 +1,31 @@
+{
+  "job_name": "art-sweep-42-20261113-173523-415316_4",
+  "category": "sweep",
+  "status": "Completed",
+  "experiment_name": "f74051d2-d8df-4c92-b1f6-080bf8ba7535",
+  "created_utc": "2026-11-13T17:42:51.642578+00:00",
+  "resources": null,
+  "distribution": null,
+  "region": "northeurope",
+  "vm_size": "Standard_DS2_v2",
+  "environment": "art-price-cpu:1",
+  "data_asset": "art-prices:2",
+  "model_sha256": "5c43fe6f390eae85d6a92a63595c9af882ae3694ad36e9039158572ca5c416b6",
+  "model_bytes": 687933,
+  "collected_utc": "2026-11-13T17:45:52.042790+00:00",
+  "mlflow": {
+    "status": "FINISHED",
+    "start_time_ms": 1794591793278,
+    "end_time_ms": 1794591875564,
+    "metrics": {
+      "validation_mae": 117.66900088471586,
+      "validation_rmse": 332.1514371669691,
+      "best_epoch": 13.0,
+      "train_validation_loop_seconds": 56.17550356299989,
+      "process_group_setup_seconds": 0.008589417999928628,
+      "train_seconds": 37.263044081999396,
+      "script_seconds_before_artifact_upload": 60.797414591999996,
+      "load_and_model_setup_seconds": 1.3538382080000702
+    }
+  }
+}

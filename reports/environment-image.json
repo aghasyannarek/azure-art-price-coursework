@@ -1,0 +1,19 @@
+{
+  "captured_utc": "2026-11-13T17:25:21.388780+00:00",
+  "environment": "art-price-cpu:1",
+  "region": "northeurope",
+  "images": [
+    {
+      "repository": "azureml/azureml_13eb11d1d6653571622a6552f7e08203",
+      "tag": "1",
+      "digest": "sha256:1bc87cecee266576968ea159ae6765b3a0d54307dc257d314d35186ad23e2276",
+      "created_utc": "2026-11-13T16:19:56.2239176Z"
+    },
+    {
+      "repository": "azureml/azureml_13eb11d1d6653571622a6552f7e08203",
+      "tag": "latest",
+      "digest": "sha256:1bc87cecee266576968ea159ae6765b3a0d54307dc257d314d35186ad23e2276",
+      "created_utc": "2026-11-13T16:19:55.3202944Z"
+    }
+  ]
+}

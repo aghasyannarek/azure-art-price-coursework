@@ -1,0 +1,51 @@
+{
+  "config": {
+    "epochs": 30,
+    "global_batch": 128,
+    "width": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "seed": 44,
+    "threads": 2
+  },
+  "dataset_sha256": "02df7bd1609f084ed4909e1bd4acd20a6310de3756ed112a7e3b4a5724f948ec",
+  "dataset_kind": "real",
+  "currency": "EUR",
+  "metrics": {
+    "validation_rmse": 328.9167714123413,
+    "best_epoch": 26,
+    "test_mae": 98.35875709479006,
+    "test_rmse": 254.9538341961893,
+    "test_count": 6236
+  },
+  "world_size": 1,
+  "node_count": 1,
+  "ranks": [
+    {
+      "rank": 0,
+      "world_size": 1,
+      "hostname": "3d876ecbc810401cb1a560f863b2d44c000000",
+      "node_rank": "0",
+      "pid": 14,
+      "backend": "none",
+      "process_cpu_seconds": 52.333172,
+      "peak_process_rss_mb": 504.3671875
+    }
+  ],
+  "job_name": "art-baseline-44-20261113-173441-625684",
+  "git_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96",
+  "versions": {
+    "python": "3.11.14",
+    "torch": "2.9.1+cpu",
+    "numpy": "2.2.6"
+  },
+  "timing": {
+    "process_group_setup_seconds": 0.026193648000003122,
+    "load_and_model_setup_seconds": 1.365852493000034,
+    "train_seconds": 23.605487107000044,
+    "train_validation_loop_seconds": 33.20195091699998,
+    "script_seconds_before_artifact_upload": 38.07557680800005
+  },
+  "samples_per_epoch": 29696,
+  "dropped_train_samples_per_epoch": 59
+}

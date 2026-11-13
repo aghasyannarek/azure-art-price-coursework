@@ -1,6 +1,6 @@
 # Azure միջավայրի ստեղծում
 
-Հրամանները կատարել նախագծի արմատից՝ սովորական տեղային terminal-ում, որտեղ հասանելի է ինտերնետը։ Login-ը հաջող է, subscription-ը Enabled է, ML provider-ը Registered է։ `westeurope`-ի quota-ն բավարար է, սակայն workspace creation-ը մերժվել է նոր հաճախորդների region-access սահմանափակմամբ։ Հաջորդ candidate-ը `northeurope` է․ դրա quota-ն և deployment eligibility-ն դեռ պետք է հաստատել։ Փաստացի ընթացքը՝ [setup status](../reports/azure-setup-status.md)։
+Հրամանները կատարել նախագծի արմատից՝ սովորական տեղային terminal-ում, որտեղ հասանելի է ինտերնետը։ Login-ը հաջող է, subscription-ը Enabled է, ML provider-ը Registered է։ `westeurope`-ի quota-ն բավարար է, սակայն workspace creation-ը մերժվել է նոր հաճախորդների region-access սահմանափակմամբ։ `northeurope`-ում quota-ն և deployment-ը հաստատված են․ workspace-ը և երկու-node cluster-ը աշխատում են։ Փաստացի ընթացքը՝ [setup status](../reports/azure-setup-status.md)։
 
 `locationineligible` դեպքում նույն region-ում կրկնվող creation փորձերը չեն լուծում խնդիրը։ Microsoft-ը խորհուրդ է տալիս ընտրել այլ region՝ [պաշտոնական ուղեցույց](https://learn.microsoft.com/en-us/azure/azure-resource-manager/troubleshooting/error-region-access-policy)։ Այս նախագծի համար հատուկ `westeurope` պահանջ չկա։
 
@@ -47,7 +47,7 @@ Azure Portal → Cost Management + Billing բաժնում ստուգել կրե�
 
 ## Region և quota
 
-Հաջորդ region candidate-ը `northeurope` է։ Նախորդ `westeurope` quota-ն այստեղ չի փոխանցվում․ script-ը նորից հարցնում է տվյալ region-ի AML quota-ն։ Workspace-ը, training cluster-ը և հարակից ծառայությունները պահել ընտրված նույն region-ում։ Երկու 2-vCPU հանգույցի համար անհրաժեշտ է առնվազն 4 dedicated AML CPU core։ Workspace-ը ստեղծելուց հետո region-ի ցուցակված VM չափերը կարելի է դիտել՝
+Այս աշխատանքի հաստատված region-ը `northeurope` է։ Նախորդ `westeurope` quota-ն այստեղ չի փոխանցվում․ script-ը նորից հարցնում է տվյալ region-ի AML quota-ն։ Workspace-ը, training cluster-ը և հարակից ծառայությունները պահել ընտրված նույն region-ում։ Երկու 2-vCPU հանգույցի համար անհրաժեշտ է առնվազն 4 dedicated AML CPU core։ Workspace-ը ստեղծելուց հետո region-ի ցուցակված VM չափերը կարելի է դիտել՝
 
 ```bash
 az ml compute list-sizes --location northeurope --resource-group rg-art-coursework --workspace-name ml-art-coursework -o table
@@ -69,7 +69,7 @@ Workspace-ի կարգավորումը `azure/workspace.yaml`-ում է՝ `ml-art
 
 Արդեն ստեղծված `rg-art-coursework` group-ը վերօգտագործվում է․ դրա metadata region-ը մնում է `westeurope`, իսկ նոր workspace-ն ու հարակից ծառայությունները ստեղծվում են ընտրված region-ում։ [Azure-ը թույլ է տալիս](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal) resource group-ի և դրա ներսի ռեսուրսների տարբեր region-ներ։ Եթե նույն անունով workspace արդեն կա այլ region-ում, script-ը կանգնում է և այն չի փորձում տեղափոխել։
 
-Environment-ը հղվում է կոնկրետ գրադարանների տարբերակներին և Python 3.11.14-ին։ Բազային container-ի `latest` tag-ը փոփոխական է․ առաջին հաջող կառուցումից հետո պահպանել resolved image URI/digest-ը Azure job/environment JSON-ի հետ։ Վերջնական փորձերի համար ցանկալի է `azure/environment.yaml`-ում ամրագրել այդ digest-ը և գրանցել նոր environment version՝ թարմացնելով երեք job ֆայլերի հղումները։ `pip-freeze.txt`-ը պահպանվում է յուրաքանչյուր փորձի արդյունքներում։
+Environment-ը հղվում է կոնկրետ գրադարանների տարբերակներին և Python 3.11.14-ին։ Բազային container-ի `latest` tag-ը փոփոխական է․ այս աշխատանքի հաջող կառուցված image-ի digest-ը պահպանված է `reports/environment-image.json`-ում, իսկ բոլոր համեմատվող job-երն օգտագործել են նույն գրանցված environment version-ը։ Վերջնական փորձերի համար ցանկալի է `azure/environment.yaml`-ում ամրագրել այդ digest-ը և գրանցել նոր environment version՝ թարմացնելով երեք job ֆայլերի հղումները։ `pip-freeze.txt`-ը պահպանվում է յուրաքանչյուր փորձի արդյունքներում։
 
 ## Տվյալների գրանցում
 
@@ -87,7 +87,7 @@ az ml compute show --name art-cpu --resource-group rg-art-coursework --workspace
 Machine Learning Studio → Compute → Compute clusters էջում ստուգել, որ idle cluster-ը նվազել է զրոյի։ Ակտիվ job-ը չեղարկելու համար՝
 
 ```bash
-az ml job cancel --name JOB_NAME
+az ml job cancel --name JOB_NAME -g rg-art-coursework -w ml-art-coursework
 ```
 
 Բոլոր մոդելները, logs-ը և արդյունքները ներբեռնելուց հետո առանձին նախագծի resource group-ը կարելի է հեռացնել․ **հետևյալ հրամանը ջնջում է դրա բոլոր ռեսուրսները**։ Նախ ստուգել անունը և backup-ը։

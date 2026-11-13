@@ -1,0 +1,8 @@
+{
+  "name": "art-price-regressor",
+  "version": "1",
+  "type": "custom_model",
+  "model_sha256": "598d811123c49e1b782cd5c47d9478f34c2a15e7b24532f27c4474755c7ad597",
+  "source_training_job": "art-sweep-42-20261113-173523-415316_3",
+  "region": "northeurope"
+}

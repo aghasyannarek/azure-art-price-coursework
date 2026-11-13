@@ -1,0 +1,38 @@
+{
+  "source_commit": "588174c35f3c899c99e7234028f86dc3b7c65e96",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "jobs": {
+    "baseline-42": {
+      "job_name": "art-baseline-42-20261113-164210-475606",
+      "status": "Completed"
+    },
+    "ddp-42": {
+      "job_name": "art-ddp-42-20261113-164932-020211",
+      "status": "Completed"
+    },
+    "baseline-43": {
+      "job_name": "art-baseline-43-20261113-172404-613567",
+      "status": "Completed"
+    },
+    "ddp-43": {
+      "job_name": "art-ddp-43-20261113-173128-226726",
+      "status": "Completed"
+    },
+    "baseline-44": {
+      "job_name": "art-baseline-44-20261113-173441-625684",
+      "status": "Completed"
+    },
+    "ddp-44": {
+      "job_name": "art-ddp-44-20261113-173502-602388",
+      "status": "Completed"
+    },
+    "sweep": {
+      "job_name": "art-sweep-42-20261113-173523-415316",
+      "status": "Completed"
+    }
+  }
+}

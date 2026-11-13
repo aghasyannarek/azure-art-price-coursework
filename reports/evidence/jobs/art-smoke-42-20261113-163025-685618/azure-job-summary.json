@@ -1,0 +1,38 @@
+{
+  "job_name": "art-smoke-42-20261113-163025-685618",
+  "category": "pilot",
+  "status": "Completed",
+  "experiment_name": "art-price-pipeline-check",
+  "created_utc": "2026-11-13T16:30:51.910077+00:00",
+  "resources": {
+    "instance_count": 1,
+    "properties": {},
+    "shm_size": "2g"
+  },
+  "distribution": {
+    "process_count_per_instance": 1,
+    "type": "pytorch"
+  },
+  "region": "northeurope",
+  "vm_size": "Standard_DS2_v2",
+  "environment": "art-price-cpu:1",
+  "data_asset": "art-prices:2",
+  "model_sha256": "9bc50a11a51ce2b18b290843a9a10a21f68b4b37c3eb51d6c67cfb5d88ff1f75",
+  "model_bytes": 279869,
+  "collected_utc": "2026-11-13T16:41:11.573460+00:00",
+  "mlflow": {
+    "status": "FINISHED",
+    "start_time_ms": 1794587580078,
+    "end_time_ms": 1794587755574,
+    "metrics": {
+      "validation_mae": 115.99461432721074,
+      "validation_rmse": 387.8549890592146,
+      "best_epoch": 2.0,
+      "load_and_model_setup_seconds": 1.3523055580008077,
+      "script_seconds_before_artifact_upload": 8.91896094000549,
+      "process_group_setup_seconds": 0.008665999004733749,
+      "train_validation_loop_seconds": 4.469951180013595,
+      "train_seconds": 1.451586239010794
+    }
+  }
+}
