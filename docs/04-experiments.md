@@ -59,7 +59,7 @@ python tools/submit.py sweep --wait
 python -m tools.finalize_model --sweep SWEEP_JOB_NAME --model-version 1
 ```
 
-Կոդը և YAML-ը նախ commit անել։ Նոր հետազոտության համար օգտագործել նոր model version։ Ընտրությունից հետո պարամետրերը test-ի հիման վրա չեն փոխվում։
+Կոդը և YAML-ը նախ commit անել։ Նոր հետազոտության համար օգտագործել նոր directory և model version՝ օրինակ `--model-dir models/v2 --model-version 2`։ Հանձնված `models/best/`-ը պահել որպես սկզբնական frozen selection։ Ընտրությունից հետո պարամետրերը test-ի հիման վրա չեն փոխվում։
 
 ## Ապացույցների ներբեռնում
 

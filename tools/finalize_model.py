@@ -11,7 +11,7 @@ from src.data import digest, json_write
 from tools.run_experiments import ROOT, az, collect, tracking_client, wait_for_job
 
 
-def select(parent):
+def select(parent, destination=None):
     children = az(['job', 'list', '--parent-job-name', parent])
     if len(children) != 6 or any(c['status'] != 'Completed' for c in children):
         raise ValueError('The predeclared six-trial sweep must finish before selection')
@@ -32,11 +32,11 @@ def select(parent):
                 'selected_utc': datetime.now(timezone.utc).isoformat()}
     source = ROOT / 'downloads/sweep' / winner['job_name']
     selected['model_sha256'] = digest(source / 'model.pt')
-    destination = ROOT / 'models/best'
+    destination = Path(destination) if destination is not None else ROOT / 'models/best'
     if (destination / 'selection.json').exists():
         previous = json.loads((destination / 'selection.json').read_text())
-        if previous['model_sha256'] != selected['model_sha256']:
-            raise ValueError('A different winner is already frozen; use a separate model version')
+        if (previous['model_sha256'], previous['job_name'], previous['parent_sweep']) != (selected['model_sha256'], selected['job_name'], parent):
+            raise ValueError('A different selection is already frozen; choose a new --model-dir and model version')
         selected = previous
     else:
         destination.mkdir(parents=True, exist_ok=True)
@@ -94,8 +94,10 @@ if __name__ == '__main__':
     parser.add_argument('--sweep', required=True)
     parser.add_argument('--model-version', default='1')
     parser.add_argument('--select-only', action='store_true')
+    parser.add_argument('--model-dir', type=Path, default=ROOT / 'models/best',
+                        help='Use a separate directory for each new experiment selection')
     args=parser.parse_args()
-    selected,directory=select(args.sweep)
+    selected,directory=select(args.sweep,args.model_dir)
     if not args.select_only:
         register(selected,directory,args.model_version)
         evaluate(args.model_version)
