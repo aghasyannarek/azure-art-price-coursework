@@ -6,6 +6,8 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
+import yaml
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("mode", choices=["baseline", "ddp", "sweep"])
@@ -18,7 +20,9 @@ if __name__ == "__main__":
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
     if subprocess.check_output(["git", "status", "--porcelain", "--", "src", "tools", "azure", "requirements.txt", ".amlignore"], cwd=root, text=True).strip():
         raise SystemExit("Commit source and Azure configuration before submitting reproducible jobs")
-    data = root / "data/prepared/artworks-v1/manifest.json"
+    data_config_path = root / "azure/data.yaml"
+    data_config = yaml.safe_load(data_config_path.read_text())
+    data = (data_config_path.parent / data_config["path"]).resolve() / "manifest.json"
     if not data.exists():
         raise SystemExit("Prepare and register real data first; see docs/02-data.md")
     manifest = json.loads(data.read_text())

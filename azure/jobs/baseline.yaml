@@ -8,7 +8,7 @@ environment: azureml:art-price-cpu:1
 inputs:
   data:
     type: uri_folder
-    path: azureml:art-prices-v1:1
+    path: azureml:art-prices:2
     mode: download
   seed: 42
   epochs: 30

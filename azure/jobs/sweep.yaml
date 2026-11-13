@@ -22,7 +22,7 @@ objective:
 inputs:
   data:
     type: uri_folder
-    path: azureml:art-prices-v1:1
+    path: azureml:art-prices:2
     mode: download
 limits:
   max_total_trials: 6

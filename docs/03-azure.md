@@ -12,6 +12,14 @@ az extension add --name ml --upgrade
 
 Եթե կան մի քանի subscription, `az account set --subscription 'SUBSCRIPTION_NAME'` հրամանով ընտրել կրեդիտ ունեցողը։ Subscription ID/token պետք չէ տեղադրել GitHub-ում։
 
+Մինչև workspace ստեղծելը dedicated AML quota-ն ստուգել read-only REST հարցումով՝
+
+```bash
+python tools/azure_preflight.py --region westeurope
+```
+
+Այս գործիքը workspace չի պահանջում և ռեսուրս չի ստեղծում։ Այն ցույց է տալիս regional և DSv2 family հասանելի core-երը՝ առանց subscription ID-ն տպելու։ Երկու `Standard_DS2_v2` հանգույցի համար երկու սահմաններում էլ պետք է լինի առնվազն 4 ազատ vCPU։ Հիմք՝ [AML Usages API](https://learn.microsoft.com/en-us/rest/api/azureml/usages/list?view=rest-azureml-2025-12-01)։
+
 Azure Portal → Cost Management + Billing բաժնում ստուգել կրեդիտի մնացորդը և ավարտի ամսաթիվը։ Cost Management → Budgets բաժնում ստեղծել, օրինակ, $25 ամսական ծախսի alert՝ 50%, 80%, 100% շեմերով։ Alert-ը միայն ծանուցում է, ոչ hard cap։ Բոլոր իրական սակագները ստուգել ընտրված region-ի համար [Azure pricing](https://azure.microsoft.com/en-us/pricing/details/machine-learning/) էջում։
 
 ## Region և quota
@@ -49,7 +57,7 @@ az ml data create --file azure/data.yaml
 az ml compute show --name art-cpu -o json
 ```
 
-Նոր տվյալների դեպքում փոխել data asset version-ը և job-երի հղումները։ Պահպանել `manifest.json`-ը հաշվետվության ապացույցների հետ։
+Գրանցվում է `art-prices` անունով 2-րդ տարբերակը՝ տեղային `data/prepared/artworks-v2` պանակից։ Նոր տվյալների դեպքում փոխել data asset version-ը և job-երի հղումները։ Պահպանել `manifest.json`-ը հաշվետվության ապացույցների հետ։
 
 ## Ավարտից հետո
 

@@ -10,5 +10,6 @@
 6. Microsoft. [Log metrics, parameters, and files with MLflow](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-log-view-metrics?view=azureml-api-2)։
 7. Mauer, P. (2024). [Art auction result of prints](https://doi.org/10.18150/AEQF8C). RepOD, V1. Open Data Commons Open Database License 1.0։
 8. Microsoft. [Manage and optimize costs in Azure Machine Learning](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-optimize-cost?view=azureml-api-2), [AmlCompute YAML schema](https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-compute-aml?view=azureml-api-2)։
+9. Mauer, P., Paszkiel, S. (2024). [Tabular Data Models for Predicting Art Auction Results](https://doi.org/10.3390/app142311006). Applied Sciences, 14(23), 11006։ Օգտագործված է EUR արժույթի և Appendix A-ի area range-ի մեկնաբանության համար։ Դիտվել է 2026-11-13-ին։ Այս նախագծի grouped split-ը և տվյալների ընտրությունը տարբերվում են հոդվածի փորձերից։
 
 Կոդի և հրահանգների իրական կիրառելիությունը պետք է հաստատվի գրադարանների տեղադրմամբ և cloud փորձերով։ Փաստաթղթավորման հղումը ինքնին կատարված փորձի ապացույց չէ։

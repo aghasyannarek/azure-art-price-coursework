@@ -6,7 +6,7 @@
 
 This project implements a small PyTorch metadata regressor, one-node and two-node CPU DDP training, a separate Azure hyperparameter sweep, and MLflow tracking. The coursework text and instructions are Markdown files.
 
-**Status: dependencies installed; single-process training, checkpoint reload and prediction verified on synthetic data. Real data inspection and Azure experiments remain pending. No real-data model results or cloud speedup are claimed.** See [current status](docs/STATUS.md).
+**Status: 42,246 reviewed print-auction lots prepared; a two-epoch local validation-only training check passed. Azure scaling, tuning and final test evaluation remain pending.** See the [data review](reports/data-review.md) and [current status](docs/STATUS.md).
 
 ## Start here
 
@@ -61,6 +61,6 @@ Training uses MSE on `log1p(price)`; MAE and RMSE are measured after converting 
 
 ## Data and references
 
-Proposed source: Mauer (2024), [Art auction result of prints](https://doi.org/10.18150/AEQF8C), RepOD, version 1.0, ODbL 1.0. The original workbook supplies artwork titles needed for conservative grouping. Currency, units, aliases and duplicate identities must be inspected before final experiments. Raw and transformed data are excluded from Git; source attribution and preparation scripts are included.
+Source: Mauer (2024), [Art auction result of prints](https://doi.org/10.18150/AEQF8C), RepOD, version 1.0, ODbL 1.0. The reviewed `Sheet1` has 60,060 records; normalization retains 42,246 distinct print-auction lots. The accompanying [publication](https://doi.org/10.3390/app142311006) identifies EUR as the price unit. Grouping combines artist/title, auction lot and image identities. Residual aliases and generic-title grouping remain limitations. Raw and transformed data are excluded from Git; source attribution, preparation scripts, hashes and aggregate checks are included.
 
 See the [bibliography](docs/references.md). Azure job design follows Microsoft's [distributed training](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-train-distributed-gpu?view=azureml-api-2) and [sweep](https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-job-sweep?view=azureml-api-2) documentation.
