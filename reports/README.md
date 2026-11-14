@@ -1,12 +1,22 @@
-# Հաշվետվություններ և ապացույցներ
+# Հաշվետվություններ և չափումների աղբյուրներ
 
-Սկսել [իրական փորձերի ամփոփումից](experiment-results.md)։ Ամբողջական աշխատանքը՝ [COURSEWORK.md](../COURSEWORK.md)։
+Այս պանակը պարունակում է իրական տվյալների ստուգումները, ամպային գործարկումների չափումները, գծապատկերները և ծախսային հարցումները։ [Ամբողջական արդյունքների գլուխ](experiment-results.md)
 
-- [Տվյալների review](data-review.md), profile, normalization և v2 manifest՝ իրական dataset-ի ստուգումներ։
-- [Scaling համեմատություն](comparison.md), [թվային ամփոփում](scaling-summary.json), [CSV](scaling-runs.csv) և `figures/`՝ երեք զույգ Azure job-երի արդյունքներ։
-- [Sweep](sweep-results.json)՝ բոլոր վեց trial-երը և validation-ով ամրագրված ընտրությունը։
-- [Վերջնական գնահատում](final-evaluation.json), [Azure/MLflow metadata](final-evaluation-job.json) և [անկախ վերահաշվարկ](result-verification.json)։
-- [Job evidence-ի բացատրություն](evidence/README.md), [image digest](environment-image.json), [Azure Monitor samples](azure-monitor.json)։
-- [Public VM rate](azure-retail-price.json), [փաստացի billing query](azure-cost-query.json), [compute lifecycle](compute-lifecycle.json)։ Billing rows-ը դեռ բացակայում են․ invoice total-ը հաստատված չէ։
+| Բովանդակություն | Աղբյուր |
+|---|---|
+| Տվյալների ընտրություն և մաքրում | [Ստուգման հաշվետվություն](data-review.md) |
+| Բաժանումների և ստուգիչ արժեքների ստուգում | [Պատրաստման արդյունք](preparation-checks.json) |
+| Վեց համեմատվող գործարկումների թվերը | [Ամփոփում](scaling-summary.json), [աղյուսակ](scaling-runs.csv) |
+| Պարամետրերի վեց փորձերը | [Որոնման արդյունք](sweep-results.json) |
+| Ընտրված մոդելի վերջնական սխալները | [Գնահատում](final-evaluation.json) |
+| Սխալների անկախ վերահաշվարկ | [Ստուգում](result-verification.json) |
+| Ամպային ծրագրային պատկերի նույնությունը | [Պատկերի գրառում](environment-image.json) |
+| Հարթակի պրոցեսորային և հիշողության չափումները | [Ժամանակաշարեր](azure-monitor.json) |
+| Պաշտոնական սակագին | [Սակագնային հարցում](azure-retail-price.json) |
+| Նոյեմբերի 13-ի սկզբնական ծախսային հարցում | [Սկզբնական պատասխան](azure-cost-query.json) |
+| Նոյեմբերի 14-ի հաշվառված ծախսերը | [Նոր հարցում](azure-cost-query-20261114.json), [գումարման արդյունք](cost-summary.json) |
+| Փորձերից հետո հանգույցների վիճակ | [Վերջնական ստուգում](compute-final-state.json) |
 
-Գծապատկերների error bar-երը երեք կրկնությունների sample SD-ն են։ Timer-based cost proxy-ները չեն ներառում ամբողջ նախագծի allocated/idle և օժանդակ ծառայությունների արժեքը։ Միջանկյալ մեծ artifact-ները `downloads/` ignored պանակում և Azure-ում են։
+Գծապատկերների գծերը ցույց են տալիս երեք կրկնությունների ընտրանքային ստանդարտ շեղումը։ Ժամանակաչափերով արժեքային մոտարկումները ունեն սահմանված ընդգրկում։ Ռեսուրսների խմբի օգտագործման հաշվառումը ներառում է նաև օժանդակ ծառայությունները և կարող է ավելանալ ուշացած տվյալներով։
+
+Գործարկումների ամբողջական մատյաններն ու միջանկյալ մոդելները պահպանված են տեղային `downloads/` պանակում և Azure-ում։ Համեմատության համար անհրաժեշտ գրառումները ներառված են [ապացույցների պանակում](evidence/README.md)։

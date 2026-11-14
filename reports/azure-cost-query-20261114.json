@@ -1,0 +1,100 @@
+{
+  "captured_utc": "2026-11-14T09:49:50.309512+00:00",
+  "scope": "rg-art-coursework",
+  "type": "ActualCost",
+  "timeframe": "MonthToDate",
+  "request": {
+    "type": "ActualCost",
+    "timeframe": "MonthToDate",
+    "dataset": {
+      "granularity": "Daily",
+      "aggregation": {
+        "totalCost": {
+          "name": "PreTaxCost",
+          "function": "Sum"
+        }
+      },
+      "grouping": [
+        {
+          "type": "Dimension",
+          "name": "ServiceName"
+        }
+      ]
+    }
+  },
+  "columns": [
+    {
+      "name": "PreTaxCost",
+      "type": "Number"
+    },
+    {
+      "name": "UsageDate",
+      "type": "Number"
+    },
+    {
+      "name": "ServiceName",
+      "type": "String"
+    },
+    {
+      "name": "Currency",
+      "type": "String"
+    }
+  ],
+  "rows": [
+    [
+      6.2128224373e-08,
+      20261113,
+      "Bandwidth",
+      "USD"
+    ],
+    [
+      0.0542347974,
+      20261113,
+      "Container Registry",
+      "USD"
+    ],
+    [
+      0.000132,
+      20261113,
+      "Key Vault",
+      "USD"
+    ],
+    [
+      0.0,
+      20261113,
+      "Load Balancer",
+      "USD"
+    ],
+    [
+      0.08227101,
+      20261113,
+      "Storage",
+      "USD"
+    ],
+    [
+      0.318205516,
+      20261113,
+      "Virtual Machines",
+      "USD"
+    ],
+    [
+      0.0160236111111111,
+      20261113,
+      "Virtual Network",
+      "USD"
+    ],
+    [
+      0.0277668888,
+      20261114,
+      "Container Registry",
+      "USD"
+    ],
+    [
+      0.0,
+      20261114,
+      "Storage",
+      "USD"
+    ]
+  ],
+  "limitation": "Billing data may be delayed; empty rows do not establish zero incurred cost."
+}

@@ -71,11 +71,11 @@ def build(root=Path(".")):
             "test_mae": float(np.mean(np.abs(error))), "test_rmse": float(np.sqrt(np.mean(error**2)))})
     destination = root / "reports/figures"
     destination.mkdir(parents=True, exist_ok=True)
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "axes.titlesize": 15,
+    plt.rcParams.update({"font.family": "FreeSans", "font.size": 11, "axes.titlesize": 15,
                          "axes.labelsize": 12, "figure.facecolor": "white", "axes.facecolor": "white",
                          "axes.edgecolor": "#30343b", "text.color": "#20252c", "axes.labelcolor": "#20252c"})
     colors = ["#3655A5", "#C78926"]
-    fig, ax = plt.subplots(figsize=(8, 5))
+    fig, ax = plt.subplots(figsize=(9, 5.5))
     means = [groups[str(n)]["train_seconds"]["mean"] for n in (1, 2)]
     sds = [groups[str(n)]["train_seconds"]["sample_sd"] for n in (1, 2)]
     bars = ax.bar([0, 1], means, yerr=sds, capsize=6, color=colors, width=.55, edgecolor="#30343b", linewidth=.8)
@@ -84,37 +84,37 @@ def build(root=Path(".")):
         values = [r["train_seconds"] for r in sorted(rows, key=lambda r: r["seed"]) if r["nodes"] == nodes]
         ax.scatter(np.array([i-.05, i, i+.05]), values, s=22, color="#20252c", zorder=4)
         ax.annotate(f"{means[i]:.2f} ± {sds[i]:.2f}", (i, means[i] + sds[i]), xytext=(0, 10), textcoords="offset points", ha="center")
-    ax.set_xticks([0, 1], ["1 node", "2 nodes (DDP)"])
-    ax.set_ylabel("Optimization time (seconds)")
-    ax.set_title("Training time on Azure CPU nodes", loc="left", pad=18)
+    ax.set_xticks([0, 1], ["1 հանգույց", "2 հանգույց (DDP)"])
+    ax.set_ylabel("Ուսուցման ժամանակը, վրկ")
+    ax.set_title("Ուսուցման ժամանակը Azure-ի հանգույցներում", loc="left", pad=18)
     ax.set_ylim(0, max(m+s for m, s in zip(means, sds))*1.25)
     ax.grid(axis="y", color="#d8dce3", linewidth=.6)
     ax.set_axisbelow(True)
     ax.spines[["top", "right"]].set_visible(False)
-    fig.text(.12, .025, "30 epochs · global batch 128 · 3 paired seeds\nBars: mean ± sample SD; dots: individual runs. Platform startup excluded.", fontsize=9)
+    fig.text(.12, .025, "30 շրջան, 128 ընդհանուր փաթեթ, երեք զույգ կրկնություն\nՍյուները միջիններն են, գծերը՝ ստանդարտ շեղումը, կետերը՝ առանձին փորձերը։", fontsize=9)
     fig.subplots_adjust(left=.12, right=.97, top=.85, bottom=.20)
     fig.savefig(destination / "training-time.png", dpi=180)
     plt.close(fig)
-    fig, ax = plt.subplots(figsize=(8, 5))
+    fig, ax = plt.subplots(figsize=(9, 5.5))
     for i, nodes in enumerate((1, 2)):
         values = [groups[str(nodes)][k]["mean"] for k in ("test_mae", "test_rmse")]
         deviations = [groups[str(nodes)][k]["sample_sd"] for k in ("test_mae", "test_rmse")]
         x = np.arange(2) + (i-.5)*.32
-        bars = ax.bar(x, values, .30, yerr=deviations, capsize=5, color=colors[i], edgecolor="#30343b", linewidth=.8, label=f"{nodes} node" + ("s (DDP)" if nodes == 2 else ""))
+        bars = ax.bar(x, values, .30, yerr=deviations, capsize=5, color=colors[i], edgecolor="#30343b", linewidth=.8, label=f"{nodes} հանգույց" + (" (DDP)" if nodes == 2 else ""))
         if nodes == 2:
             for bar in bars: bar.set_hatch("//")
         for pos, value, sd in zip(x, values, deviations):
             ax.annotate(f"{value:.2f}", (pos, value+sd), xytext=(0, 8), textcoords="offset points", ha="center", fontsize=10)
     ax.set_xticks([0, 1], ["MAE", "RMSE"])
-    ax.set_ylabel("Held-out price error (EUR)")
-    ax.set_title("Prediction error on the same held-out lots", loc="left", pad=18)
+    ax.set_ylabel("Գնային սխալը, EUR")
+    ax.set_title("Նույն փորձարկման հավաքածուի գնային սխալները", loc="left", pad=18)
     ax.set_ylim(bottom=0)
     ax.margins(y=.20)
     ax.grid(axis="y", color="#d8dce3", linewidth=.6)
     ax.set_axisbelow(True)
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False, loc="upper left")
-    fig.text(.12, .03, "6,236 test lots · 3 paired seeds per topology\nError bars: sample SD; the test set was excluded from parameter search.", fontsize=9)
+    fig.text(.12, .03, "6,236 փորձարկման օրինակ, երեք կրկնություն յուրաքանչյուր կարգավորման համար\nՈւղղահայաց գծերը ցույց են տալիս ընտրանքային ստանդարտ շեղումը։", fontsize=9)
     fig.subplots_adjust(left=.12, right=.97, top=.85, bottom=.20)
     fig.savefig(destination / "prediction-error.png", dpi=180)
     plt.close(fig)

@@ -1,0 +1,24 @@
+{
+  "source": "reports/azure-cost-query-20261114.json",
+  "captured_utc": "2026-11-14T09:49:50.309512+00:00",
+  "scope": "rg-art-coursework",
+  "currency": "USD",
+  "amount_field": "PreTaxCost",
+  "timeframe": "MonthToDate",
+  "returned_rows": 9,
+  "total": "0.498633885439335473",
+  "by_service": {
+    "Bandwidth": "6.2128224373E-8",
+    "Container Registry": "0.0820016862",
+    "Key Vault": "0.000132",
+    "Load Balancer": "0.0",
+    "Storage": "0.08227101",
+    "Virtual Machines": "0.318205516",
+    "Virtual Network": "0.0160236111111111"
+  },
+  "by_day": {
+    "20261113": "0.470866996639335473",
+    "20261114": "0.0277668888"
+  },
+  "scope_note": "Resource-group recorded pre-tax usage through the capture; includes all project services and runs, and may update with delayed usage. Credit application and final invoice were not returned."
+}

@@ -32,7 +32,7 @@ def summarize(paths):
     if len(seeds) < 3 or set(seeds) != set(by_nodes[2]):
         raise ValueError("Need at least three identical seeds in both topology groups")
     lines = ["# Azure փորձերի համեմատություն", "", f'Արժույթի միավոր՝ {records[0]["currency"]}։ Կրկնություններ՝ {len(seeds)}։', "",
-             "| Հանգույցներ | Train վրկ․ միջին ± SD | Test MAE միջին | Test RMSE միջին |", "|---|---:|---:|---:|"]
+             "| Հանգույցներ | Ուսուցման վրկ, միջին ± շեղում | Փորձարկման MAE միջին | Փորձարկման RMSE միջին |", "|---|---:|---:|---:|"]
     means = {}
     for nodes, group in by_nodes.items():
         times = [r["timing"]["train_seconds"] for r in group.values()]
@@ -43,12 +43,12 @@ def summarize(paths):
     if means[2] <= 0:
         raise ValueError("Nonpositive training duration")
     speedup = means[1] / means[2]
-    lines += ["", f"S = mean(T1)/mean(T2) = {speedup:.4f}; E = S/2 = {speedup / 2:.4f}։", "",
-              "Սա ուսուցման ժամանակի հարաբերությունն է։ Azure-ի հերթը, միջավայրի կառուցումը, տվյալների բեռնումը և artifact upload-ը ներառված չեն։",
-              "VM տեսակը, հատկացված ժամանակը և փաստացի արժեքը ստուգել Azure job JSON ու Cost Management արտահանումներով։", "",
+    lines += ["", f"S = mean(T1)/mean(T2) = {speedup:.4f}։ E = S/2 = {speedup / 2:.4f}։", "",
+              "Սա ուսուցման ժամանակի հարաբերությունն է։ Azure-ի հերթը, միջավայրի կառուցումը, տվյալների բեռնումը և արդյունքների փոխանցումը ներառված չեն։",
+              "Մեքենայի տեսակը, հատկացված ժամանակը և հաշվառված արժեքը պահպանված են Azure-ի գործարկման ու ծախսային գրառումներում։", "",
               "## Փորձերի նույնացուցիչներ", ""]
     for r in sorted(records, key=lambda r: (r["node_count"], r["config"]["seed"])):
-        lines.append(f'- `{r["job_name"]}` — nodes={r["node_count"]}, seed={r["config"]["seed"]}')
+        lines.append(f'- `{r["job_name"]}` — հանգույցներ={r["node_count"]}, սկզբնարժեք={r["config"]["seed"]}')
     return "\n".join(lines) + "\n"
 
 
